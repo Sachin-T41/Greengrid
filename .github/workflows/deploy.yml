@@ -38,7 +38,10 @@ jobs:
   deploy:
     name: Deploy to EC2
     needs: test
-    runs-on: ubuntu-latest
+    runs-on:
+      - self-hosted
+      - linux
+      - greengrid-deploy
 
     steps:
       - name: Check out repository
@@ -75,15 +78,15 @@ jobs:
           fi
 
           if ! ssh-keyscan -T 15 -H "$EC2_HOST" > ~/.ssh/greengrid_known_hosts 2>/tmp/greengrid-keyscan.log; then
-            echo "EC2 port 22 is unreachable from this GitHub-hosted runner"
+            echo "EC2 port 22 is unreachable from the self-hosted runner"
             cat /tmp/greengrid-keyscan.log
-            echo "Use an approved self-hosted runner or private connectivity. Do not open SSH to 0.0.0.0/0."
+            echo "Check the runner network, EC2 security group, and approved CIDR. Do not open SSH to 0.0.0.0/0."
             exit 1
           fi
 
           if [ ! -s ~/.ssh/greengrid_known_hosts ]; then
             echo "No SSH host key was returned for EC2_HOST"
-            echo "Use an approved self-hosted runner or private connectivity. Do not open SSH to 0.0.0.0/0."
+            echo "Check the runner network, EC2 security group, and approved CIDR. Do not open SSH to 0.0.0.0/0."
             exit 1
           fi
 
