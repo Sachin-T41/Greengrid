@@ -1,0 +1,11 @@
+---
+greengrid_app_version: "v1.0.0"
+greengrid_port: 5000
+greengrid_simulate_failure: false
+
+greengrid_app_directory: /opt/greengrid
+greengrid_deploy_directory: /opt/greengrid/deploy
+greengrid_config_directory: /etc/greengrid
+greengrid_backup_directory: /var/backups/greengrid
+greengrid_monitoring_directory: /etc/greengrid/monitoring
+greengrid_env_file: /etc/greengrid/greengrid.env

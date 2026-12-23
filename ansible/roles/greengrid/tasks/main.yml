@@ -1,0 +1,131 @@
+---
+- name: Update the APT package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install required base packages
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - git
+      - python3
+      - python3-pip
+      - python3-venv
+    state: present
+
+- name: Create the Docker APT key directory
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Download the official Docker repository key
+  ansible.builtin.get_url:
+    url: https://download.docker.com/linux/ubuntu/gpg
+    dest: /etc/apt/keyrings/docker.asc
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Configure the official Docker APT repository
+  ansible.builtin.apt_repository:
+    repo: "deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+    filename: docker
+    state: present
+    update_cache: true
+
+- name: Install Docker Engine and Docker Compose
+  ansible.builtin.apt:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-buildx-plugin
+      - docker-compose-plugin
+    state: present
+
+- name: Enable and start Docker
+  ansible.builtin.service:
+    name: docker
+    enabled: true
+    state: started
+
+- name: Create the GreenGrid application directory
+  ansible.builtin.file:
+    path: "{{ greengrid_app_directory }}"
+    state: directory
+    owner: root
+    group: ubuntu
+    mode: "0755"
+
+- name: Create the GreenGrid deployment directory
+  ansible.builtin.file:
+    path: "{{ greengrid_deploy_directory }}"
+    state: directory
+    owner: root
+    group: ubuntu
+    mode: "0755"
+
+- name: Create the GreenGrid configuration directory
+  ansible.builtin.file:
+    path: "{{ greengrid_config_directory }}"
+    state: directory
+    owner: root
+    group: ubuntu
+    mode: "0750"
+
+- name: Create the GreenGrid deployment backup directory
+  ansible.builtin.file:
+    path: "{{ greengrid_backup_directory }}"
+    state: directory
+    owner: root
+    group: ubuntu
+    mode: "0750"
+
+- name: Create the GreenGrid monitoring configuration directory
+  ansible.builtin.file:
+    path: "{{ greengrid_monitoring_directory }}"
+    state: directory
+    owner: root
+    group: ubuntu
+    mode: "0750"
+
+- name: Configure the GreenGrid environment file
+  ansible.builtin.template:
+    src: greengrid.env.j2
+    dest: "{{ greengrid_env_file }}"
+    owner: root
+    group: ubuntu
+    mode: "0640"
+
+- name: Verify Docker Engine installation
+  ansible.builtin.command:
+    cmd: docker --version
+  register: greengrid_docker_version
+  changed_when: false
+  failed_when: greengrid_docker_version.rc != 0
+
+- name: Verify Docker Compose installation
+  ansible.builtin.command:
+    cmd: docker compose version
+  register: greengrid_compose_version
+  changed_when: false
+  failed_when: greengrid_compose_version.rc != 0
+
+- name: Verify the Docker daemon is reachable
+  ansible.builtin.command:
+    cmd: docker info
+  register: greengrid_docker_info
+  changed_when: false
+  failed_when: greengrid_docker_info.rc != 0
+
+- name: Display Docker verification results
+  ansible.builtin.debug:
+    msg:
+      - "{{ greengrid_docker_version.stdout }}"
+      - "{{ greengrid_compose_version.stdout }}"
+      - "Docker daemon is reachable"

@@ -1,0 +1,8 @@
+---
+- name: Configure the GreenGrid EC2 server
+  hosts: greengrid
+  become: true
+  gather_facts: true
+
+  roles:
+    - role: greengrid
