@@ -1,0 +1,12 @@
+.git
+.github
+.terraform
+*.tfstate
+*.tfstate.*
+*.tfplan
+venv
+__pycache__
+*.pyc
+ansible
+terraform
+tests

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenGrid | Solar Operations</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">☀</span><span>GreenGrid<small>ENERGY OPERATIONS</small></span></div>
+      <nav aria-label="Main navigation"><a class="nav-active" href="#overview">▦ &nbsp; Overview</a><a href="#facilities">◉ &nbsp; Solar facilities</a><a href="#system">♡ &nbsp; System health</a></nav>
+      <div class="side-bottom">Solar Farm Operations Portal<br><small>Training environment · Synthetic data</small></div>
+    </aside>
+    <main>
+      <header class="topbar"><div><span class="eyebrow">OPERATIONS CENTER</span><h1>Solar Farm Overview</h1><p>Monitor generation performance across your solar facilities.</p></div><div class="top-actions"><span class="live-dot"></span><span>Live dashboard</span><button id="refresh" type="button">↻ Refresh</button></div></header>
+      <section id="overview" class="cards" aria-label="Dashboard summary">
+        <article class="card"><span class="card-icon blue">▦</span><span class="label">Total facilities</span><strong id="total-facilities">—</strong><small>Solar parks monitored</small></article>
+        <article class="card"><span class="card-icon green">⚡</span><span class="label">Current generation</span><strong><span id="total-generation">—</span> <em>kW</em></strong><small id="target-total">Across all facilities</small></article>
+        <article class="card"><span class="card-icon amber">◉</span><span class="label">Offline facilities</span><strong id="offline-count">—</strong><small>Require attention</small></article>
+      </section>
+      <section class="panel" id="facilities"><div class="section-head"><div><span class="eyebrow">FLEET PERFORMANCE</span><h2>Solar Facilities</h2><p>Real-time view of generation against targets (sample data)</p></div><span class="count-pill" id="facility-count">Loading...</span></div>
+        <div class="table-wrap"><table><thead><tr><th>FACILITY</th><th>GENERATION</th><th>TARGET</th><th>PERFORMANCE</th><th>STATUS</th></tr></thead><tbody id="facility-rows"><tr><td colspan="5">Loading facility data...</td></tr></tbody></table></div>
+      </section>
+      <section id="system" class="system-grid"><article class="panel system-card"><span class="eyebrow">SERVICE STATUS</span><h2>Application Health</h2><div class="health-row"><span id="health-indicator" class="health-indicator checking"></span><strong id="health-status">Checking...</strong></div><p>Health is separate from solar facility status.</p></article><article class="panel system-card"><span class="eyebrow">RELEASE INFORMATION</span><h2>Application Version</h2><strong class="version" id="app-version">{{ version }}</strong><p>Currently deployed portal release</p></article></section>
+      <footer>© GreenGrid Energy · Infrastructure Mini Capstone <span id="updated">Waiting for first update</span></footer>
+    </main>
+  </div>
+</body>
+</html>

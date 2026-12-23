@@ -1,0 +1,7 @@
+{
+  "facilities": [
+    {"id": 1, "name": "Coimbatore Solar Park", "location": "Coimbatore, Tamil Nadu", "generation_kw": 480, "target_kw": 500, "status": "Operational"},
+    {"id": 2, "name": "Madurai Solar Park", "location": "Madurai, Tamil Nadu", "generation_kw": 210, "target_kw": 350, "status": "Warning"},
+    {"id": 3, "name": "Tirunelveli Solar Park", "location": "Tirunelveli, Tamil Nadu", "generation_kw": 0, "target_kw": 400, "status": "Offline"}
+  ]
+}

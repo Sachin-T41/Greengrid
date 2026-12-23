@@ -1,0 +1,82 @@
+name: Test and deploy GreenGrid
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Automated tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Build container
+        run: docker build -t greengrid:${{ github.sha }} .
+
+  deploy:
+    name: Deploy to EC2
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure SSH key
+        env:
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/greengrid.pem
+          chmod 600 ~/.ssh/greengrid.pem
+          ssh-keyscan -H "${{ secrets.EC2_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Copy deployment files
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+        run: |
+          tar -czf greengrid.tar.gz app.py requirements.txt Dockerfile docker-compose.yml data templates static
+          scp -i ~/.ssh/greengrid.pem -o StrictHostKeyChecking=yes greengrid.tar.gz "${{ secrets.EC2_USER }}@${EC2_HOST}:~/"
+
+      - name: Deploy through SSH
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+        run: |
+          ssh -i ~/.ssh/greengrid.pem -o StrictHostKeyChecking=yes "${{ secrets.EC2_USER }}@${EC2_HOST}" 'set -e
+          sudo mkdir -p /opt/greengrid/deploy
+          tar -xzf ~/greengrid.tar.gz -C /opt/greengrid/deploy --strip-components=0
+          rm -f ~/greengrid.tar.gz
+          cd /opt/greengrid/deploy
+          sudo docker compose up -d --build
+          sudo docker compose ps
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if curl --fail --silent --show-error http://127.0.0.1/health >/dev/null; then
+              exit 0
+            fi
+            sleep 3
+          done
+          sudo docker compose logs --tail=100
+          exit 1'

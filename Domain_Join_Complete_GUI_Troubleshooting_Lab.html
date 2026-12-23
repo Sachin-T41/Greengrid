@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>AWS Terraform · Domain Join & IIS | Complete Training Lab & Incident Playbook</title>
+  
+<style>
+:root{--ink:#183047;--muted:#53677c;--blue:#135b9d;--teal:#087c72;--line:#dce4ea;--paper:#fff;--back:#edf2f7}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}body{font-family:Segoe UI,Arial,sans-serif;line-height:1.65;color:var(--ink);background:var(--back);max-width:1160px;margin:0 auto;padding:0 26px 60px}header#title-block-header{margin:0 -26px 20px;padding:60px 42px 45px;background:linear-gradient(125deg,#102f4e,#1260a5 65%,#0b786f);color:white;border-radius:0 0 24px 24px}header#title-block-header .title{color:#ffffff;font-size:clamp(29px,4vw,43px);line-height:1.13;margin:15px 0;max-width:880px}.tag{color:#ccefe8;text-transform:uppercase;letter-spacing:2px;font-weight:700;font-size:13px}.sub{font-size:17px;color:#e6edf6}.toolbar{position:sticky;top:0;z-index:10;background:#f8fbfded;border:1px solid var(--line);backdrop-filter:blur(9px);border-radius:10px;display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:20px;box-shadow:0 3px 9px #1231;flex-wrap:wrap}.toolbar a,.toolbar button,button{background:#fff;border:1px solid #b9cbd8;color:#12568e;font-weight:600;border-radius:7px;padding:7px 12px;text-decoration:none;cursor:pointer;font-family:inherit}.toolbar span{margin-left:auto;color:var(--muted);font-size:13px}nav#TOC{background:white;border:1px solid var(--line);border-radius:12px;padding:22px 30px;margin:20px 0}.toc-title{font-size:21px;font-weight:700}nav ul{columns:2;list-style:none;padding-left:15px;margin:8px 0}nav ul ul{columns:1;padding-left:18px;font-size:13px}nav a{color:var(--blue);text-decoration:none}nav li{break-inside:avoid;margin:3px 0}h1{margin:46px 0 20px;font-size:29px;color:#11436e;border-bottom:3px solid #20a69b;padding:0 0 8px}h2{margin:33px 0 12px;color:#185383;font-size:22px}p,li{font-size:16px}p{margin:11px 0}strong{color:#103d61}a{color:#0c65a9}table{border-collapse:collapse;width:100%;margin:16px 0;background:white;box-shadow:0 1px 3px #1322;border-radius:8px;overflow:hidden}th{background:#174b75;color:white;text-align:left}th,td{padding:10px 13px;border-bottom:1px solid #dfe6eb;vertical-align:top}tr:nth-child(even){background:#f5f8fb}pre{margin:0;background:#152739;color:#e5f1f8;overflow:auto;padding:18px;border-radius:0 0 10px 10px;line-height:1.53;font-size:13px;white-space:pre;tab-size:2}code{font-family:Consolas,monospace;font-size:.9em}p code,li code{color:#8b3c0a;background:#f4e8db;border-radius:4px;padding:2px 4px}.codewrap{margin:14px 0 20px}.codehead{display:flex;justify-content:space-between;align-items:center;background:#263f57;color:#d6edfa;padding:7px 14px;border-radius:10px 10px 0 0;font-size:12px;letter-spacing:.6px}.codehead button{padding:3px 9px;font-size:12px}.diagram,.mock{margin:20px 0;background:white;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 9px #1830470c;break-inside:avoid}.diagram svg{display:block;width:100%;height:auto;max-height:520px;font-family:Segoe UI,Arial,sans-serif}.figtitle{font-weight:700;font-size:18px;color:#164e76;margin-bottom:14px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.tile{padding:16px;background:#f2f7fb;border-radius:10px;border:1px solid #dbe6ef}.tile p{font-size:14px;margin:4px 0}.tileicon{font-size:30px}.flow{max-width:780px;margin:auto}.flowstep{display:flex;align-items:center;gap:14px;background:#eef5fa;border-radius:10px;padding:10px 16px}.flowstep b{border-radius:50%;background:#1869ac;color:white;display:grid;place-items:center;width:37px;height:37px;flex-shrink:0}.flowstep small{display:block;color:#526b7d}.down{text-align:center;color:#0c877f;font-weight:bold;font-size:26px;line-height:1.2}.mock{padding:0;overflow:hidden;max-width:900px}.mocktop{background:#18394f;color:white;display:flex;gap:15px;padding:10px 15px;align-items:center}.mocktop strong{color:white;font-size:14px}.mocktop span{color:#b1c9d8;font-size:12px}.mockbody{padding:15px;background:#f9fbfc}.mockrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dfe7ee;padding:12px;border-radius:4px;font-size:14px}.mockrow span:last-child{font-weight:600;color:#135b9d;text-align:right}.mockrow.chosen{background:#ddf1ff;border-left:4px solid #1676b4}.mock figcaption{padding:8px 15px;margin:0}.filetree{font:17px/1.8 Consolas,monospace;background:#152739;color:#ecf4f8;padding:20px;border-radius:8px}figcaption{font-size:13px;color:#576c7b;margin-top:10px}.portal{padding:34px;background:#eef2f7;text-align:center}.portal>div{background:white;border-radius:14px;padding:25px}.portal h2{font-size:30px;margin:5px;color:#1d4ed8}.portal h3{color:#172554}.portal .okay{color:#15803d}.labcheck{border:1px solid var(--line);border-radius:10px;background:white;padding:20px}.checkhead{display:flex;align-items:center;justify-content:space-between}.labcheck label{display:block;padding:8px;border-bottom:1px solid var(--line);cursor:pointer}.labcheck input{accent-color:#11877b;width:19px;height:19px;vertical-align:middle;margin-right:8px}.labcheck progress{width:100%;height:18px;accent-color:#087c72}.labcheck label:has(input:checked){color:#51736b;text-decoration:line-through}.notice{padding:15px 19px;background:#fff7e6;border-left:4px solid #db9b25;border-radius:7px;margin:15px 0}.footer{margin-top:30px;color:#5d7485;text-align:center;font-size:13px} @media(max-width:700px){body{padding:0 13px 30px}header#title-block-header{margin:0 -13px 15px;padding:32px 22px}nav ul{columns:1}h1{font-size:25px}table{font-size:13px}th,td{padding:7px}.toolbar span{display:none}.mockrow{font-size:12px}}@media print{body{background:white;max-width:none;padding:0;font-size:10pt}header#title-block-header{margin:0;padding:22px;print-color-adjust:exact} .toolbar,.codehead button,.labcheck button{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f4f7;color:#122b40;print-color-adjust:exact}h1,h2{break-after:avoid}table,figure{break-inside:avoid}nav ul{columns:2}a{color:inherit;text-decoration:none}p,li{font-size:11pt}}
+</style><style>.brief{margin:13px 0 20px;border:1px solid #b6e1d9;border-left:5px solid #087c72;border-radius:10px;background:#f0faf7;padding:15px 20px}.brief p{margin:7px 0}.overline{font-size:12px;font-weight:800;color:#08746c;letter-spacing:.08em;text-transform:uppercase}.brief label{display:inline-flex;align-items:center;gap:7px;color:#08746c;font-weight:700;margin-top:8px}.brief input{accent-color:#087c72;width:18px;height:18px}.guide{padding:16px 22px;border:1px solid #c8daea;background:#fff;border-radius:12px;margin:14px 0}.guide-title{font-weight:800;color:#134e7d;border-bottom:1px solid #d7e2eb;padding-bottom:8px}.guide ol{margin:10px 0;padding-left:22px}.guide li{padding:5px 0}.incident-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}.incident,.case{border:1px solid #d9e3ea;border-radius:12px;background:white;padding:17px}.incident h3,.case h3{margin:5px 0 12px;font-size:18px;color:#164d76}.case{margin:15px 0}.error{background:#fff1ee;border-left:4px solid #bb4b40;padding:10px;border-radius:5px;font-size:14px;overflow-wrap:anywhere}.lead{background:white;padding:20px;border:1px solid #d9e3ea;border-radius:12px}.lead h2{margin:0}.progress30{display:flex;align-items:center;gap:13px;flex-wrap:wrap;background:#e7f6f1;margin:12px 0;padding:12px;border-radius:10px}.progress30 progress{flex:1;accent-color:#087c72}.mocktop strong,th strong,header#title-block-header strong,header#title-block-header h1,header#title-block-header h2{color:#fff}.mockrow{overflow-wrap:anywhere}.brief~p{overflow-wrap:anywhere}@media print{.progress30,.brief label{display:none}.incident-grid{display:block}.incident{break-inside:avoid;margin:8px 0}.guide{break-inside:avoid}}</style></head>
+<body>
+<header id="title-block-header">
+<div class="tag">ABC Technologies · Hands-on training lab</div><h1 class="title">AWS Terraform lab — Domain joining and Windows Server
+role installation</h1>
+<div class="sub">Active Directory · DNS · Terraform · AWS Systems Manager · IIS</div></header><div class="lead"><h2>Instructor edition · GUI-first + automation</h2><p>Complete 30-step implementation with purpose, location, expected result, GUI and optional command alternatives, and a practical incident playbook. Windows Server 2022 · Mumbai · DC01 10.40.1.10 · APP01 10.40.1.20.</p><p><b>What the live session established:</b> DC01 created and Step 14 reported completed; APP01 reached Add-Computer after secret correction, then password-change and RDP credential errors occurred. Later success and cleanup were not independently confirmed. Verification results throughout are expected outcomes, not invented evidence.</p><a href="#incident-playbook">Jump to actual troubleshooting →</a></div><div class="progress30" id="progress30"><b>Step progress <span id="stepCounter">0/30</span></b><progress id="stepBar" max="30" value="0"></progress><button id="resetSteps" type="button">Reset steps</button></div><div class="toolbar"><a href="#TOC">Contents</a><a href="#phase-1-provision-infrastructure-using-terraform">Start lab</a><button onclick="window.print()">Print / PDF</button><span>Offline-ready · 30 steps · copyable commands</span></div><div class="notice"><strong>Before starting:</strong> This lab creates billable AWS resources. The embedded console illustrations are instructional reconstructions, not screenshots of your account. Copy commands using the buttons and replace placeholders with your own values.</div>
+<nav id="TOC" role="doc-toc"><div class="toc-title">Contents</div>
+<ul>
+<li><a href="#what-is-domain-joining" id="toc-what-is-domain-joining">1.
+What is domain joining?</a></li>
+<li><a href="#important-terminology" id="toc-important-terminology">2.
+Important terminology</a></li>
+<li><a href="#why-do-organizations-use-it"
+id="toc-why-do-organizations-use-it">3. Why do organizations use
+it?</a></li>
+<li><a href="#what-is-role-installation-after-provisioning"
+id="toc-what-is-role-installation-after-provisioning">4. What is role
+installation after provisioning?</a></li>
+<li><a href="#real-world-use-case-abc-technologies"
+id="toc-real-world-use-case-abc-technologies">5. Real-world use case –
+ABC Technologies</a>
+<ul>
+<li><a href="#architecture" id="toc-architecture">5.1
+Architecture</a></li>
+<li><a href="#resources-required" id="toc-resources-required">5.2
+Resources required</a></li>
+<li><a href="#implementation-workflow"
+id="toc-implementation-workflow">5.3 Implementation workflow</a></li>
+</ul></li>
+<li><a href="#lab-prerequisites" id="toc-lab-prerequisites">6. Lab
+prerequisites</a></li>
+<li><a href="#phase-1-provision-infrastructure-using-terraform"
+id="toc-phase-1-provision-infrastructure-using-terraform">Phase 1 –
+Provision infrastructure using Terraform</a>
+<ul>
+<li><a href="#step-1-verify-local-environment"
+id="toc-step-1-verify-local-environment">Step 1 – Verify local
+environment</a></li>
+<li><a href="#step-2-create-an-ec2-key-pair"
+id="toc-step-2-create-an-ec2-key-pair">Step 2 – Create an EC2 key
+pair</a></li>
+<li><a href="#step-3-create-terraform-project"
+id="toc-step-3-create-terraform-project">Step 3 – Create Terraform
+project</a></li>
+<li><a href="#step-4-retrieve-the-windows-server-ami-id"
+id="toc-step-4-retrieve-the-windows-server-ami-id">Step 4 – Retrieve the
+Windows Server AMI ID</a></li>
+<li><a href="#step-5-create-terraform.tfvars"
+id="toc-step-5-create-terraform.tfvars">Step 5 – Create
+terraform.tfvars</a></li>
+<li><a href="#step-6-create-main.tf" id="toc-step-6-create-main.tf">Step
+6 – Create main.tf</a></li>
+<li><a href="#step-7-initialize-and-apply-terraform"
+id="toc-step-7-initialize-and-apply-terraform">Step 7 – Initialize and
+apply Terraform</a></li>
+<li><a href="#step-8-verify-ec2-instances"
+id="toc-step-8-verify-ec2-instances">Step 8 – Verify EC2
+instances</a></li>
+</ul></li>
+<li><a href="#phase-2-configure-the-active-directory-domain-controller"
+id="toc-phase-2-configure-the-active-directory-domain-controller">Phase
+2 – Configure the Active Directory Domain Controller</a>
+<ul>
+<li><a href="#step-9-connect-to-dc01"
+id="toc-step-9-connect-to-dc01">Step 9 – Connect to DC01</a></li>
+<li><a href="#step-10-rename-windows-computer"
+id="toc-step-10-rename-windows-computer">Step 10 – Rename Windows
+computer</a></li>
+<li><a href="#step-11-install-active-directory-domain-services"
+id="toc-step-11-install-active-directory-domain-services">Step 11 –
+Install Active Directory Domain Services</a></li>
+<li><a href="#step-12-promote-dc01-to-a-domain-controller"
+id="toc-step-12-promote-dc01-to-a-domain-controller">Step 12 – Promote
+DC01 to a domain controller</a></li>
+<li><a href="#step-13-reconnect" id="toc-step-13-reconnect">Step 13 –
+Reconnect</a></li>
+<li><a href="#step-14-verify-active-directory-domain"
+id="toc-step-14-verify-active-directory-domain">Step 14 – Verify Active
+Directory domain</a></li>
+<li><a href="#step-15-configure-dns" id="toc-step-15-configure-dns">Step
+15 – Configure DNS</a></li>
+</ul></li>
+<li><a href="#phase-3-prepare-for-automated-domain-joining"
+id="toc-phase-3-prepare-for-automated-domain-joining">Phase 3 – Prepare
+for automated domain joining</a>
+<ul>
+<li><a href="#step-16-create-temporary-domain-join-account"
+id="toc-step-16-create-temporary-domain-join-account">Step 16 – Create
+temporary domain-join account</a></li>
+<li><a href="#step-17-store-credentials-in-aws-secrets-manager"
+id="toc-step-17-store-credentials-in-aws-secrets-manager">Step 17 –
+Store credentials in AWS Secrets Manager</a></li>
+</ul></li>
+<li><a href="#phase-4-automate-domain-joining-and-iis-role-installation"
+id="toc-phase-4-automate-domain-joining-and-iis-role-installation">Phase
+4 – Automate domain joining and IIS role installation</a>
+<ul>
+<li><a href="#step-18-create-configure-web.ps1"
+id="toc-step-18-create-configure-web.ps1">Step 18 – Create
+configure-web.ps1</a></li>
+<li><a href="#step-19-create-post-provision.tf"
+id="toc-step-19-create-post-provision.tf">Step 19 – Create
+post-provision.tf</a></li>
+<li><a href="#step-20-update-terraform.tfvars"
+id="toc-step-20-update-terraform.tfvars">Step 20 – Update
+terraform.tfvars</a></li>
+<li><a href="#step-21-execute-automation"
+id="toc-step-21-execute-automation">Step 21 – Execute
+automation</a></li>
+</ul></li>
+<li><a href="#phase-5-verify-automated-installation"
+id="toc-phase-5-verify-automated-installation">Phase 5 – Verify
+automated installation</a>
+<ul>
+<li><a href="#step-22-check-systems-manager-association"
+id="toc-step-22-check-systems-manager-association">Step 22 – Check
+Systems Manager association</a></li>
+<li><a href="#step-23-verify-membership-on-app01"
+id="toc-step-23-verify-membership-on-app01">Step 23 – Verify membership
+on APP01</a></li>
+<li><a href="#step-24-verify-app01-in-active-directory"
+id="toc-step-24-verify-app01-in-active-directory">Step 24 – Verify APP01
+in Active Directory</a></li>
+<li><a href="#step-25-verify-iis-server-role"
+id="toc-step-25-verify-iis-server-role">Step 25 – Verify IIS Server
+role</a></li>
+<li><a href="#step-26-open-employee-portal"
+id="toc-step-26-open-employee-portal">Step 26 – Open employee
+portal</a></li>
+</ul></li>
+<li><a href="#alternative-demonstration-manual-domain-join-using-gui"
+id="toc-alternative-demonstration-manual-domain-join-using-gui">7.
+Alternative demonstration – Manual domain join using GUI</a>
+<ul>
+<li><a href="#step-a-configure-dns" id="toc-step-a-configure-dns">Step A
+– Configure DNS</a></li>
+<li><a href="#step-b-join-domain" id="toc-step-b-join-domain">Step B –
+Join domain</a></li>
+</ul></li>
+<li><a href="#what-happens-internally-during-domain-join"
+id="toc-what-happens-internally-during-domain-join">8. What happens
+internally during domain join?</a></li>
+<li><a href="#which-tool-performs-which-activity"
+id="toc-which-tool-performs-which-activity">9. Which tool performs which
+activity?</a></li>
+<li><a href="#self-managed-active-directory-vs-aws-managed-microsoft-ad"
+id="toc-self-managed-active-directory-vs-aws-managed-microsoft-ad">10.
+Self-managed Active Directory vs AWS Managed Microsoft AD</a></li>
+<li><a href="#troubleshooting-guide" id="toc-troubleshooting-guide">11.
+Troubleshooting guide</a>
+<ul>
+<li><a href="#problem-1-fleet-manager-does-not-show-ec2"
+id="toc-problem-1-fleet-manager-does-not-show-ec2">Problem 1 – Fleet
+Manager does not show EC2</a></li>
+<li><a href="#problem-2-domain-could-not-be-contacted"
+id="toc-problem-2-domain-could-not-be-contacted">Problem 2 – Domain
+could not be contacted</a></li>
+<li><a href="#problem-3-access-denied-on-domain-join"
+id="toc-problem-3-access-denied-on-domain-join">Problem 3 – Access
+denied on domain join</a></li>
+<li><a href="#problem-4-secret-retrieval-fails"
+id="toc-problem-4-secret-retrieval-fails">Problem 4 – Secret retrieval
+fails</a></li>
+<li><a href="#problem-5-iis-website-not-working"
+id="toc-problem-5-iis-website-not-working">Problem 5 – IIS website not
+working</a></li>
+<li><a href="#additional-terraform-plan-errors-in-windows-powershell"
+id="toc-additional-terraform-plan-errors-in-windows-powershell">Additional
+– Terraform plan errors in Windows PowerShell</a></li>
+</ul></li>
+<li><a href="#recommended-enterprise-security-practices"
+id="toc-recommended-enterprise-security-practices">12. Recommended
+enterprise security practices</a></li>
+<li><a href="#clean-up-aws-resources"
+id="toc-clean-up-aws-resources">13. Clean up AWS resources</a>
+<ul>
+<li><a href="#step-27-disable-temporary-join-account"
+id="toc-step-27-disable-temporary-join-account">Step 27 – Disable
+temporary join account</a></li>
+<li><a href="#step-28-delete-secret" id="toc-step-28-delete-secret">Step
+28 – Delete secret</a></li>
+<li><a href="#step-29-destroy-infrastructure"
+id="toc-step-29-destroy-infrastructure">Step 29 – Destroy
+infrastructure</a></li>
+<li><a href="#step-30-verify-cleanup"
+id="toc-step-30-verify-cleanup">Step 30 – Verify cleanup</a></li>
+</ul></li>
+<li><a href="#trainer-demonstration-schedule"
+id="toc-trainer-demonstration-schedule">14. Trainer demonstration
+schedule</a></li>
+<li><a href="#practical-lab-completion-checklist"
+id="toc-practical-lab-completion-checklist">15. Practical lab completion
+checklist</a></li>
+<li><a href="#final-understanding" id="toc-final-understanding">Final
+understanding</a>
+<ul>
+<li><a href="#official-references" id="toc-official-references">Official
+references</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="what-is-domain-joining">1. What is domain joining?</h1>
+<p><strong>Domain joining</strong> connects a computer, virtual machine
+or server to a centrally managed identity and authentication system such
+as <strong>Microsoft Active Directory Domain Services (AD DS)</strong>.
+Authorized domain users can access joined Windows servers using
+organizational credentials, subject to permissions and centrally applied
+policies.</p>
+<figure class="diagram">
+<svg viewBox="0 0 900 288" role="img" aria-label="Local accounts versus centralized domain identity" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#52758f"/></marker></defs><rect x="10" y="8" width="430" height="270" rx="14" fill="#f0f3f8"/><rect x="460" y="8" width="430" height="270" rx="14" fill="#edf9f4"/><text x="225" y="34" fill="#33536a" font-size="15" text-anchor="middle">Without
+domain
+joining</text><text x="675" y="34" fill="#33536a" font-size="15" text-anchor="middle">With
+domain
+joining</text><rect x="35" y="55" width="160" height="54" rx="12" fill="#65758b"/><text x="115.0" y="77.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">Server
+1</text><text x="115.0" y="101.0" fill="white" text-anchor="middle" font-size="14">Local
+users</text><text x="310" y="86" fill="#33536a" font-size="15" text-anchor="middle">Separate
+passwords /
+policies</text><rect x="35" y="122" width="160" height="54" rx="12" fill="#65758b"/><text x="115.0" y="144.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">Server
+2</text><text x="115.0" y="168.0" fill="white" text-anchor="middle" font-size="14">Local
+users</text><text x="310" y="153" fill="#33536a" font-size="15" text-anchor="middle">Separate
+passwords /
+policies</text><rect x="35" y="189" width="160" height="54" rx="12" fill="#65758b"/><text x="115.0" y="211.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">Server
+3</text><text x="115.0" y="235.0" fill="white" text-anchor="middle" font-size="14">Local
+users</text><text x="310" y="220" fill="#33536a" font-size="15" text-anchor="middle">Separate
+passwords /
+policies</text><rect x="560" y="50" width="230" height="62" rx="12" fill="#1260a5"/><text x="675.0" y="76.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">Active
+Directory</text><text x="675.0" y="100.0" fill="white" text-anchor="middle" font-size="14">Central
+accounts +
+GPO</text><path d="M675 112 L536 185" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><rect x="477" y="190" width="118" height="62" rx="12" fill="#187c59"/><text x="536.0" y="216.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">Server
+1</text><text x="536.0" y="240.0" fill="white" text-anchor="middle" font-size="14">Member</text><path d="M675 112 L674 185" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><rect x="615" y="190" width="118" height="62" rx="12" fill="#187c59"/><text x="674.0" y="216.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">Server
+2</text><text x="674.0" y="240.0" fill="white" text-anchor="middle" font-size="14">Member</text><path d="M675 112 L812 185" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><rect x="753" y="190" width="118" height="62" rx="12" fill="#187c59"/><text x="812.0" y="216.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">Server
+3</text><text x="812.0" y="240.0" fill="white" text-anchor="middle" font-size="14">Member</text>
+</svg>
+<figcaption>
+Local accounts versus centralized domain identity
+</figcaption>
+</figure>
+<p>Without a domain, a company with 100 Windows servers and 50 employees
+may have to manage separate local accounts, passwords, permissions,
+security rules and employee offboarding on many servers. With a domain,
+administrators maintain central identity, groups and Group Policy
+Objects (GPOs).</p>
+<h1 id="important-terminology">2. Important terminology</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Active Directory</td>
+<td>Microsoft’s directory and identity management service</td>
+</tr>
+<tr class="even">
+<td>Domain</td>
+<td>Logical administrative boundary containing users, computers and
+directory objects</td>
+</tr>
+<tr class="odd">
+<td>Domain Controller (DC)</td>
+<td>Server running AD DS, providing directory and authentication
+services</td>
+</tr>
+<tr class="even">
+<td>Domain Join</td>
+<td>Registering a computer as a member of Active Directory</td>
+</tr>
+<tr class="odd">
+<td>Workgroup</td>
+<td>Computers not centrally managed through a domain</td>
+</tr>
+<tr class="even">
+<td>DNS</td>
+<td>Helps computers locate domain controllers and services</td>
+</tr>
+<tr class="odd">
+<td>Kerberos</td>
+<td>Authentication protocol used by AD</td>
+</tr>
+<tr class="even">
+<td>Group Policy</td>
+<td>Centrally managed configuration and security policies</td>
+</tr>
+<tr class="odd">
+<td>Organizational Unit (OU)</td>
+<td>Container for organizing directory objects</td>
+</tr>
+<tr class="even">
+<td>Windows Server Role</td>
+<td>OS functionality such as IIS, DNS or file services</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Domain joining is not joining an internet domain or
+registering a website name.</strong></p>
+<h1 id="why-do-organizations-use-it">3. Why do organizations use
+it?</h1>
+<ul>
+<li><strong>Centralized user management:</strong> Create and administer
+employee accounts centrally.</li>
+<li><strong>Centralized security:</strong> Enforce password policies,
+lockouts and computer security configurations.</li>
+<li><strong>Single sign-on:</strong> Access compatible authorized
+services using a domain identity.</li>
+<li><strong>Enterprise integration:</strong> Integrate Windows
+applications, IIS, SQL Server and file servers with AD.</li>
+<li><strong>Automated infrastructure deployment:</strong> Newly
+provisioned servers join an existing domain and are configured
+consistently.</li>
+</ul>
+<h1 id="what-is-role-installation-after-provisioning">4. What is role
+installation after provisioning?</h1>
+<p>Provisioning a virtual machine and configuring its guest operating
+system are separate activities.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Activity</th>
+<th>Tool</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VPC, subnet, EC2 instance</td>
+<td>Terraform</td>
+</tr>
+<tr class="even">
+<td>Attach AWS IAM role</td>
+<td>Terraform</td>
+</tr>
+<tr class="odd">
+<td>Join Windows to Active Directory</td>
+<td>PowerShell / AWS Systems Manager</td>
+</tr>
+<tr class="even">
+<td>Install Windows Server roles</td>
+<td>PowerShell / AWS Systems Manager</td>
+</tr>
+<tr class="odd">
+<td>Configure IIS and deploy websites</td>
+<td>PowerShell / deployment automation</td>
+</tr>
+</tbody>
+</table>
+<figure class="diagram">
+<div class="figtitle">
+Windows Server roles
+</div>
+<div class="tiles">
+<div class="tile">
+<div class="tileicon">
+🌐
+</div>
+<strong>IIS Web Server</strong>
+<p>
+Hosts internal websites and applications
+</p>
+</div>
+<div class="tile">
+<div class="tileicon">
+👥
+</div>
+<strong>AD DS</strong>
+<p>
+Central directory users and computers
+</p>
+</div>
+<div class="tile">
+<div class="tileicon">
+🧭
+</div>
+<strong>DNS Server</strong>
+<p>
+Name and service discovery
+</p>
+</div>
+<div class="tile">
+<div class="tileicon">
+📁
+</div>
+<strong>File Server</strong>
+<p>
+Central storage and sharing
+</p>
+</div>
+</div>
+</figure>
+<p>A <strong>Windows Server role</strong> provides OS functionality; an
+<strong>AWS IAM role</strong> grants permissions to interact with AWS
+services.</p>
+<h1 id="real-world-use-case-abc-technologies">5. Real-world use case –
+ABC Technologies</h1>
+<p>ABC Technologies is migrating internal applications to AWS. The
+company wants to provision Windows EC2 instances with Terraform, create
+an AD domain, automatically join its application servers, install IIS,
+deploy an internal employee portal and verify membership and
+availability.</p>
+<h2 id="architecture">5.1 Architecture</h2>
+<figure class="diagram">
+<svg viewBox="0 0 900 438" role="img" aria-label="AWS architecture: Terraform provisions both servers; Systems Manager configures APP01" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#52758f"/></marker></defs><rect x="310" y="10" width="280" height="60" rx="12" fill="#6843a3"/><text x="450.0" y="35.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">Trainer
+laptop</text><text x="450.0" y="59.0" fill="white" text-anchor="middle" font-size="14">Terraform
++ AWS
+CLI</text><path d="M450 70 L450 100" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><rect x="28" y="100" width="844" height="325" rx="20" fill="#f1f9f8" stroke="#15937c" stroke-width="2"/><text x="450" y="122" fill="#33536a" font-size="15" text-anchor="middle">AWS
+Mumbai • VPC 10.40.0.0/16 • subnet
+10.40.1.0/24</text><rect x="310" y="137" width="280" height="60" rx="12" fill="#b65e13"/><text x="450.0" y="162.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">AWS
+Systems
+Manager</text><text x="450.0" y="186.0" fill="white" text-anchor="middle" font-size="14">SSM
+documents /
+association</text><path d="M380 197 L230 249" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><path d="M520 197 L670 249" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><rect x="63" y="250" width="332" height="100" rx="12" fill="#145fa6"/><text x="229.0" y="295.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">DC01
+(Windows Server
+2022)</text><text x="229.0" y="319.0" fill="white" text-anchor="middle" font-size="14">10.40.1.10
+• AD DS +
+DNS</text><rect x="505" y="250" width="332" height="100" rx="12" fill="#187c59"/><text x="671.0" y="295.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">APP01
+(Windows Server
+2022)</text><text x="671.0" y="319.0" fill="white" text-anchor="middle" font-size="14">10.40.1.20
+•
+IIS</text><path d="M505 300 L395 300" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><text x="450" y="289" fill="#33536a" font-size="15" text-anchor="middle">AD</text><text x="450" y="388" fill="#33536a" font-size="15" text-anchor="middle">Domain:
+corp.example.test | NetBIOS
+CORP</text><text x="450" y="409" fill="#33536a" font-size="15" text-anchor="middle">Internal
+traffic only; outbound AWS connectivity</text>
+</svg>
+<figcaption>
+AWS architecture: Terraform provisions both servers; Systems Manager
+configures APP01
+</figcaption>
+</figure>
+<p>Terraform provisions both Windows instances. Systems Manager executes
+post-provisioning PowerShell automation on APP01.</p>
+<h2 id="resources-required">5.2 Resources required</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Region</td>
+<td>ap-south-1 (Mumbai)</td>
+</tr>
+<tr class="even">
+<td>VPC</td>
+<td>abc-domain-vpc</td>
+</tr>
+<tr class="odd">
+<td>VPC CIDR</td>
+<td>10.40.0.0/16</td>
+</tr>
+<tr class="even">
+<td>Subnet</td>
+<td>10.40.1.0/24</td>
+</tr>
+<tr class="odd">
+<td>OS</td>
+<td>Windows Server 2022</td>
+</tr>
+<tr class="even">
+<td>Instance type</td>
+<td>t3.medium</td>
+</tr>
+<tr class="odd">
+<td>Domain controller</td>
+<td>DC01</td>
+</tr>
+<tr class="even">
+<td>DC IP</td>
+<td>10.40.1.10</td>
+</tr>
+<tr class="odd">
+<td>Application server</td>
+<td>APP01</td>
+</tr>
+<tr class="even">
+<td>APP IP</td>
+<td>10.40.1.20</td>
+</tr>
+<tr class="odd">
+<td>Domain</td>
+<td>corp.example.test</td>
+</tr>
+<tr class="even">
+<td>NetBIOS domain</td>
+<td>CORP</td>
+</tr>
+<tr class="odd">
+<td>Web server</td>
+<td>IIS</td>
+</tr>
+<tr class="even">
+<td>Remote management</td>
+<td>AWS Systems Manager</td>
+</tr>
+<tr class="odd">
+<td>Automation</td>
+<td>Terraform + PowerShell</td>
+</tr>
+</tbody>
+</table>
+<p>The .test domain is reserved for this isolated lab.</p>
+<h2 id="implementation-workflow">5.3 Implementation workflow</h2>
+<figure class="diagram">
+<div class="figtitle">
+Implementation workflow
+</div>
+<div class="flow">
+<div class="flowstep">
+<b>1</b>
+<div>
+<strong>Infrastructure provisioning</strong><small>Terraform creates
+VPC, IAM and EC2.</small>
+</div>
+</div>
+<div class="down">
+↓
+</div>
+<div class="flowstep">
+<b>2</b>
+<div>
+<strong>AD setup</strong><small>Install AD DS + DNS on DC01.</small>
+</div>
+</div>
+<div class="down">
+↓
+</div>
+<div class="flowstep">
+<b>3</b>
+<div>
+<strong>Prepare domain join</strong><small>DNS, account and
+secret.</small>
+</div>
+</div>
+<div class="down">
+↓
+</div>
+<div class="flowstep">
+<b>4</b>
+<div>
+<strong>Automate joining</strong><small>Terraform invokes SSM.</small>
+</div>
+</div>
+<div class="down">
+↓
+</div>
+<div class="flowstep">
+<b>5</b>
+<div>
+<strong>Install role</strong><small>Verify trust and install
+IIS.</small>
+</div>
+</div>
+<div class="down">
+↓
+</div>
+<div class="flowstep">
+<b>6</b>
+<div>
+<strong>Validate</strong><small>Portal and AD membership.</small>
+</div>
+</div>
+</div>
+</figure>
+<h1 id="lab-prerequisites">6. Lab prerequisites</h1>
+<p>Perform Terraform commands on your Windows 11 laptop using VS Code
+and PowerShell. You need an authenticated AWS CLI session, AWS CLI,
+Terraform, VS Code, an RSA EC2 key pair, and permission to manage EC2,
+VPC, IAM, SSM, Secrets Manager and Fleet Manager Remote Desktop.</p>
+<p>Estimated duration: 60–90 minutes, depending on initialization and
+reboot times.</p>
+<p><strong>Cost warning:</strong> Two paid Windows EC2 instances, EBS
+storage, public IPv4 addresses and a temporary secret can incur charges.
+Destroy resources after the demo.</p>
+<h1 id="phase-1-provision-infrastructure-using-terraform">Phase 1 –
+Provision infrastructure using Terraform</h1>
+<h2 id="step-1-verify-local-environment">Step 1 – Verify local
+environment</h2><section class="brief"><div class="overline">BEFORE THE DEMO · Laptop terminal</div><p><b>What:</b> Check the intended AWS identity and tools.</p><p><b>Why and how:</b> Avoid provisioning in the wrong AWS account; Terraform needs an AWS provider and CLI authentication.</p><p><b>Success checkpoint:</b> Correct account, profile and region.</p><label><input class="step-task" type="checkbox" data-step="1"> Step 1 completed</label></section><p>Use your intended profile (the live lab used <code>devproacademy</code>). Check the account and ARN before doing anything billable:</p><pre class="powershell"><code>$env:AWS_PROFILE = &quot;devproacademy&quot;</code></pre><pre class="powershell"><code>aws configure list-profiles
+aws sts get-caller-identity --profile devproacademy</code></pre><div class="notice">Earlier error: <code>aws login -profile devproacademy</code> used a single hyphen. Use <code>--profile</code> for AWS CLI options. A configured profile may already be authenticated; only renew using its configured method if STS fails. Do not assume the default profile is the same account.</div>
+<p><strong>Where:</strong> Windows laptop, PowerShell.</p>
+<pre class="powershell"><code>terraform -version</code></pre>
+<pre class="powershell"><code>aws --version</code></pre>
+<pre class="powershell"><code>aws sts get-caller-identity</code></pre>
+<pre class="powershell"><code>$env:AWS_DEFAULT_REGION = &quot;ap-south-1&quot;</code></pre>
+<p>Verify the account ID before continuing.</p>
+<h2 id="step-2-create-an-ec2-key-pair">Step 2 – Create an EC2 key
+pair</h2><section class="brief"><div class="overline">BEFORE THE DEMO · AWS EC2 console</div><p><b>What:</b> Create or reuse an RSA EC2 key pair.</p><p><b>Why and how:</b> The private key decrypts the initial Windows Administrator password; it is not an AD password.</p><p><b>Success checkpoint:</b> Key exists in Mumbai and PEM is securely saved.</p><label><input class="step-task" type="checkbox" data-step="2"> Step 2 completed</label></section>
+<p><strong>Where:</strong> AWS Console → EC2 → Network &amp; Security →
+Key Pairs → Create key pair.</p>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>AWS EC2 · Create key pair</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow">
+<span>Name</span><span>abc-domain-key</span>
+</div>
+<div class="mockrow">
+<span>Key pair type</span><span>◉ RSA</span>
+</div>
+<div class="mockrow">
+<span>Private key file format</span><span>◉ .pem</span>
+</div>
+<div class="mockrow chosen">
+<span>Action</span><span>Create key pair</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Name</td>
+<td>abc-domain-key</td>
+</tr>
+<tr class="even">
+<td>Type</td>
+<td>RSA</td>
+</tr>
+<tr class="odd">
+<td>Private key format</td>
+<td>.pem</td>
+</tr>
+</tbody>
+</table>
+<p>Click Create key pair and securely save the PEM file to decrypt the
+Windows Administrator password. Reuse an existing RSA key pair in Mumbai
+if desired; change the Terraform key_name accordingly.</p>
+<h2 id="step-3-create-terraform-project">Step 3 – Create Terraform
+project</h2><section class="brief"><div class="overline">BEFORE THE DEMO · Laptop VS Code</div><p><b>What:</b> Organize files inside the existing project.</p><p><b>Why and how:</b> Separate infrastructure, variables and guest configuration, allowing two staged applies.</p><p><b>Success checkpoint:</b> Four correctly named files; first apply uses only infrastructure.</p><label><input class="step-task" type="checkbox" data-step="3"> Step 3 completed</label></section>
+<pre class="powershell"><code>mkdir abc-domain-terraform</code></pre>
+<pre class="powershell"><code>cd abc-domain-terraform</code></pre>
+<pre class="powershell"><code>code .</code></pre>
+<p>Create four files in VS Code:</p>
+<figure class="diagram">
+<div class="figtitle">
+VS Code project Explorer
+</div>
+<div class="filetree">
+📁 abc-domain-terraform<br>　├─ main.tf<br>　├─ terraform.tfvars<br>　├─
+post-provision.tf<br>　└─ configure-web.ps1
+</div>
+</figure>
+<p><strong>Windows PowerShell reminder:</strong> Ensure files use the
+exact extensions shown, not .tf.txt. Run commands in the folder
+containing main.tf. Quote Terraform flag/value arguments such as
+“-out=infra.tfplan” in PowerShell 5.1.</p>
+<h2 id="step-4-retrieve-the-windows-server-ami-id">Step 4 – Retrieve the
+Windows Server AMI ID</h2><section class="brief"><div class="overline">BEFORE THE DEMO · Laptop terminal</div><p><b>What:</b> Discover the Windows Server 2022 AMI.</p><p><b>Why and how:</b> AMI IDs are region-specific; pin the returned image to avoid replacing servers during later phases.</p><p><b>Success checkpoint:</b> Actual AMI ID returned in Mumbai.</p><label><input class="step-task" type="checkbox" data-step="4"> Step 4 completed</label></section>
+<pre class="powershell"><code>aws ssm get-parameter --name &quot;/aws/service/ami-windows-latest/Windows_Server-2022-English-Full-Base&quot; --query &quot;Parameter.Value&quot; --output text --region ap-south-1</code></pre>
+<p>Expected format: ami-xxxxxxxxxxxxxxxxx. Copy the actual returned
+value. AWS publishes Windows AMIs via SSM public parameters.</p>
+<h2 id="step-5-create-terraform.tfvars">Step 5 – Create
+terraform.tfvars</h2><section class="brief"><div class="overline">BEFORE THE DEMO · Laptop VS Code</div><p><b>What:</b> Provide lab input values.</p><p><b>Why and how:</b> Variables make the code reusable and ensure the correct network, AMI and key name are selected.</p><p><b>Success checkpoint:</b> No AMI placeholders remain.</p><label><input class="step-task" type="checkbox" data-step="5"> Step 5 completed</label></section>
+<pre class="hcl"><code>region        = &quot;ap-south-1&quot;
+key_name      = &quot;abc-domain-key&quot;
+windows_ami   = &quot;ami-REPLACE_WITH_ACTUAL_ID&quot;
+instance_type = &quot;t3.medium&quot;</code></pre>
+<p>Replace the placeholder. Pinning the AMI ID prevents unexpected
+instance replacements between phases.</p>
+<h2 id="step-6-create-main.tf">Step 6 – Create main.tf</h2><section class="brief"><div class="overline">BEFORE THE DEMO · Laptop VS Code</div><p><b>What:</b> Define VPC, subnet, routes, IAM and two EC2 instances.</p><p><b>Why and how:</b> Stable private IPs support AD discovery; SSM instance profiles enable management without public inbound RDP.</p><p><b>Success checkpoint:</b> Configuration ready for planning, not yet deployed.</p><label><input class="step-task" type="checkbox" data-step="6"> Step 6 completed</label></section>
+<p><strong>Complete file: main.tf</strong></p>
+<pre class="hcl"><code>terraform {
+  required_version = &quot;&gt;= 1.5&quot;
+  required_providers {
+    aws = {
+      source  = &quot;hashicorp/aws&quot;
+      version = &quot;~&gt; 6.0&quot;
+    }
+  }
+}
+
+provider &quot;aws&quot; {
+  region = var.region
+  default_tags {
+    tags = {
+      Project     = &quot;ABC-Domain-Lab&quot;
+      Environment = &quot;Training&quot;
+    }
+  }
+}
+
+variable &quot;region&quot; {
+  type = string
+}
+variable &quot;key_name&quot; {
+  type = string
+}
+variable &quot;windows_ami&quot; {
+  type = string
+}
+variable &quot;instance_type&quot; {
+  type    = string
+  default = &quot;t3.medium&quot;
+}
+
+locals {
+  servers = {
+    dc = {
+      name = &quot;DC01&quot;
+      ip   = &quot;10.40.1.10&quot;
+    }
+    app = {
+      name = &quot;APP01&quot;
+      ip   = &quot;10.40.1.20&quot;
+    }
+  }
+}
+
+resource &quot;aws_vpc&quot; &quot;domain&quot; {
+  cidr_block           = &quot;10.40.0.0/16&quot;
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+  tags = {
+    Name = &quot;abc-domain-vpc&quot;
+  }
+}
+
+resource &quot;aws_subnet&quot; &quot;public&quot; {
+  vpc_id                  = aws_vpc.domain.id
+  cidr_block              = &quot;10.40.1.0/24&quot;
+  map_public_ip_on_launch = true
+  tags = {
+    Name = &quot;abc-domain-subnet&quot;
+  }
+}
+
+resource &quot;aws_internet_gateway&quot; &quot;igw&quot; {
+  vpc_id = aws_vpc.domain.id
+  tags = {
+    Name = &quot;abc-domain-igw&quot;
+  }
+}
+
+resource &quot;aws_route_table&quot; &quot;public&quot; {
+  vpc_id = aws_vpc.domain.id
+  route {
+    cidr_block = &quot;0.0.0.0/0&quot;
+    gateway_id = aws_internet_gateway.igw.id
+  }
+  tags = {
+    Name = &quot;abc-domain-rt&quot;
+  }
+}
+
+resource &quot;aws_route_table_association&quot; &quot;public&quot; {
+  subnet_id      = aws_subnet.public.id
+  route_table_id = aws_route_table.public.id
+}
+
+resource &quot;aws_security_group&quot; &quot;domain&quot; {
+  name        = &quot;abc-domain-sg&quot;
+  description = &quot;Internal traffic between lab servers&quot;
+  vpc_id      = aws_vpc.domain.id
+  ingress {
+    description = &quot;Internal lab communication&quot;
+    from_port   = 0
+    to_port     = 0
+    protocol    = &quot;-1&quot;
+    self        = true
+  }
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = &quot;-1&quot;
+    cidr_blocks = [&quot;0.0.0.0/0&quot;]
+  }
+}
+
+resource &quot;aws_iam_role&quot; &quot;ec2&quot; {
+  for_each = local.servers
+  name = &quot;abc-domain-${each.key}-role&quot;
+  assume_role_policy = jsonencode({
+    Version = &quot;2012-10-17&quot;
+    Statement = [{
+      Effect = &quot;Allow&quot;
+      Principal = {
+        Service = &quot;ec2.amazonaws.com&quot;
+      }
+      Action = &quot;sts:AssumeRole&quot;
+    }]
+  })
+}
+
+resource &quot;aws_iam_role_policy_attachment&quot; &quot;ssm&quot; {
+  for_each = local.servers
+  role       = aws_iam_role.ec2[each.key].name
+  policy_arn = &quot;arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore&quot;
+}
+
+resource &quot;aws_iam_instance_profile&quot; &quot;ec2&quot; {
+  for_each = local.servers
+  name = &quot;abc-domain-${each.key}-profile&quot;
+  role = aws_iam_role.ec2[each.key].name
+}
+
+resource &quot;aws_instance&quot; &quot;windows&quot; {
+  for_each = local.servers
+  ami                         = var.windows_ami
+  instance_type               = var.instance_type
+  subnet_id                   = aws_subnet.public.id
+  private_ip                  = each.value.ip
+  associate_public_ip_address = true
+  key_name                    = var.key_name
+  vpc_security_group_ids = [
+    aws_security_group.domain.id
+  ]
+  iam_instance_profile = aws_iam_instance_profile.ec2[each.key].name
+  root_block_device {
+    volume_size           = 40
+    volume_type           = &quot;gp3&quot;
+    encrypted             = true
+    delete_on_termination = true
+  }
+  metadata_options {
+    http_tokens   = &quot;required&quot;
+    http_endpoint = &quot;enabled&quot;
+  }
+  credit_specification {
+    cpu_credits = &quot;standard&quot;
+  }
+  tags = {
+    Name = each.value.name
+  }
+  depends_on = [
+    aws_iam_role_policy_attachment.ssm,
+    aws_route_table_association.public
+  ]
+}
+
+output &quot;dc_instance_id&quot; {
+  value = aws_instance.windows[&quot;dc&quot;].id
+}
+output &quot;app_instance_id&quot; {
+  value = aws_instance.windows[&quot;app&quot;].id
+}
+output &quot;dc_private_ip&quot; {
+  value = aws_instance.windows[&quot;dc&quot;].private_ip
+}
+output &quot;app_private_ip&quot; {
+  value = aws_instance.windows[&quot;app&quot;].private_ip
+}
+</code></pre>
+<p>The code provisions VPC, subnet, internet gateway, route table,
+internal security group, separate EC2 IAM roles and instance profiles,
+two Windows EC2 servers, encrypted gp3 volumes and outputs. IMDSv2 is
+required. The security group allows traffic between the two lab servers,
+but no internet inbound RDP, LDAP, DNS or IIS. For production, restrict
+internal rules to required ports and use private subnets.</p>
+<h2 id="step-7-initialize-and-apply-terraform">Step 7 – Initialize and
+apply Terraform</h2><section class="brief"><div class="overline">BEFORE THE DEMO · Laptop terminal</div><p><b>What:</b> Initialize, validate, plan and apply.</p><p><b>Why and how:</b> Terraform previews changes, records state and creates resources only when applied.</p><p><b>Success checkpoint:</b> Both instance IDs returned; no unintended changes.</p><label><input class="step-task" type="checkbox" data-step="7"> Step 7 completed</label></section><p>If you see “required by this configuration but no version is selected,” run <code>terraform init</code> in the project directory. If PowerShell reports “Too many command line arguments,” quote the entire flag as shown below. A no-change plan is correct only if the intended resources already exist in the SAME state and account; an undeclared variable warning may indicate main.tf is missing, empty, or saved as main.tf.txt.</p><pre class="powershell"><code>Get-Location
+Get-ChildItem -File | Select-Object Name,Length
+terraform init
+terraform validate
+terraform plan &quot;-out=infra.tfplan&quot;</code></pre>
+<p>Leave post-provision.tf and configure-web.ps1 empty temporarily. Run
+individually:</p>
+<pre class="powershell"><code>terraform init</code></pre>
+<pre class="powershell"><code>terraform fmt</code></pre>
+<pre class="powershell"><code>terraform validate</code></pre>
+<pre class="powershell"><code>terraform plan &quot;-out=infra.tfplan&quot;</code></pre>
+<p>Review the plan before applying.</p>
+<pre class="powershell"><code>terraform apply infra.tfplan</code></pre>
+<pre class="powershell"><code>terraform output</code></pre>
+<h2 id="step-8-verify-ec2-instances">Step 8 – Verify EC2 instances</h2><section class="brief"><div class="overline">BEFORE THE DEMO · AWS console</div><p><b>What:</b> Confirm cloud infrastructure is operational.</p><p><b>Why and how:</b> A running VM is not yet a domain controller or domain member; check the SSM agent as well as EC2.</p><p><b>Success checkpoint:</b> Both running, status checks pass and managed nodes Online.</p><label><input class="step-task" type="checkbox" data-step="8"> Step 8 completed</label></section>
+<p>AWS Console → EC2 → Instances.</p>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>AWS EC2 · Instances</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow">
+<span>DC01</span><span>Running • 10.40.1.10</span>
+</div>
+<div class="mockrow chosen">
+<span>APP01</span><span>Running • 10.40.1.20</span>
+</div>
+<div class="mockrow">
+<span>Status checks</span><span>Wait for checks and registration</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<p>Both instances should be Running; wait for status checks and SSM
+registration. DC01 and APP01 are initially AWS resource tags, not actual
+Windows hostnames. Neither is domain-joined yet.</p>
+<h1 id="phase-2-configure-the-active-directory-domain-controller">Phase
+2 – Configure the Active Directory Domain Controller</h1>
+<h2 id="step-9-connect-to-dc01">Step 9 – Connect to DC01</h2><section class="brief"><div class="overline">BEFORE THE DEMO · AWS console / DC01</div><p><b>What:</b> Securely access the Windows desktop.</p><p><b>Why and how:</b> Fleet Manager uses AWS IAM authorization and SSM Agent connectivity, avoiding inbound RDP tied to a changing public IP.</p><p><b>Success checkpoint:</b> Desktop opens as local Administrator.</p><label><input class="step-task" type="checkbox" data-step="9"> Step 9 completed</label></section><figure class="guide"><div class="guide-title">🖥 Why Systems Manager instead of direct public RDP?</div><ol><li><b>Traditional RDP:</b> laptop connects to EC2 via network path on TCP 3389; public direct access requires controlled inbound source IP.</li><li><b>Fleet Manager:</b> browser → AWS Systems Manager → agent on EC2 → local RDP. The instance needs SSM permissions, SSM Agent and outbound HTTPS / endpoints; no public inbound RDP.</li><li>Verify node Online; retrieve the DC01 password or use Key pair with the matching PEM.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure><p>AWS account identity authorizes the SSM session; Windows login still requires the actual Windows user credentials. Instance profile <code>abc-domain-dc-profile</code> is for the EC2 agent, not Windows login.</p>
+<p>Use AWS Systems Manager Fleet Manager Remote Desktop so changing
+Wi-Fi or mobile hotspot IPs do not require public inbound RDP.</p>
+<p><strong>Retrieve password:</strong> EC2 → Instances → DC01 → Connect
+→ RDP client → Get password → upload abc-domain-key.pem → Decrypt
+password. Keep it secure.</p>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>AWS EC2 · Connect to instance → RDP
+client</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow">
+<span>Instance</span><span>DC01</span>
+</div>
+<div class="mockrow">
+<span>Username</span><span>Administrator</span>
+</div>
+<div class="mockrow">
+<span>Private key</span><span>abc-domain-key.pem</span>
+</div>
+<div class="mockrow chosen">
+<span>Get password</span><span>Decrypt password</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<p><strong>Connect:</strong> Systems Manager → Fleet Manager → Managed
+nodes → select DC01 → Node actions → Connect with Remote Desktop. Select
+username/password authentication, enter Administrator and decrypted
+password, and connect.</p>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>AWS Systems Manager · Fleet Manager → Managed
+nodes</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow">
+<span>DC01</span><span>Online</span>
+</div>
+<div class="mockrow">
+<span>APP01</span><span>Online</span>
+</div>
+<div class="mockrow chosen">
+<span>Node actions</span><span>Connect with Remote Desktop</span>
+</div>
+<div class="mockrow">
+<span>Authentication</span><span>Username and password</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<p>No inbound RDP rule is required for Fleet Manager. Your IAM user must
+have the required Fleet Manager/GUI Connect permissions.</p>
+<h2 id="step-10-rename-windows-computer">Step 10 – Rename Windows
+computer</h2><section class="brief"><div class="overline">BEFORE THE DEMO · DC01 GUI</div><p><b>What:</b> Rename actual Windows hostname to DC01.</p><p><b>Why and how:</b> AWS Name tag is only metadata; AD needs the actual computer name.</p><p><b>Success checkpoint:</b> After restart, computer name DC01; still workgroup.</p><label><input class="step-task" type="checkbox" data-step="10"> Step 10 completed</label></section><figure class="guide"><div class="guide-title">🖥 GUI-first rename — no command prompt or PowerShell</div><ol><li>Open Server Manager → Local Server.</li><li>Click the existing computer name → Computer Name tab → Change.</li><li>Enter <b>DC01</b>. Keep Workgroup selected.</li><li>Click OK and restart when prompted. Reconnect through Fleet Manager.</li><li>Server Manager → Local Server: verify DC01.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure><p>Observed: CMD returned “Rename-Computer is not recognized” because the command is a PowerShell cmdlet. Interactive PowerShell was not responding. The GUI avoids that dependency. Optional CMD launch of System Properties:</p><pre class="cmd"><code>sysdm.cpl</code></pre><p>If you only have CMD and the underlying engine works:</p><pre class="cmd"><code>powershell.exe -NoProfile -Command &quot;Rename-Computer -NewName &#x27;DC01&#x27; -Restart -Force&quot;</code></pre>
+<p><strong>Where:</strong> DC01, PowerShell as Administrator.</p>
+<pre class="powershell"><code>hostname</code></pre>
+<pre class="powershell"><code>Rename-Computer -NewName &quot;DC01&quot; -Restart</code></pre>
+<p>Reconnect after restart and verify:</p>
+<pre class="powershell"><code>hostname</code></pre>
+<p>Expected: DC01.</p>
+<h2 id="step-11-install-active-directory-domain-services">Step 11 –
+Install Active Directory Domain Services</h2><section class="brief"><div class="overline">BEFORE THE DEMO · DC01 Server Manager</div><p><b>What:</b> Install Active Directory Domain Services.</p><p><b>Why and how:</b> Adds the Windows role and AD tools, but has not yet created an AD domain.</p><p><b>Success checkpoint:</b> AD DS role installation succeeds.</p><label><input class="step-task" type="checkbox" data-step="11"> Step 11 completed</label></section><figure class="guide"><div class="guide-title">🖥 Install AD DS using the Server Manager wizard</div><ol><li>Dashboard → Add roles and features (or Manage menu).</li><li>Before You Begin → Next; choose Role-based or feature-based installation.</li><li>Select a server from the server pool → DC01 → Next.</li><li>Server Roles → select Active Directory Domain Services → Add Features.</li><li>Features → Next → AD DS → Next → Confirmation → Install.</li><li>Wait for Results: installation succeeded. Do not confuse this with domain creation.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure>
+<p><strong>Option A – GUI:</strong> Server Manager → Manage → Add Roles
+and Features → Next → Role-based or feature-based installation → local
+DC01 → Active Directory Domain Services → Add Features → Install.</p>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>Windows Server · Dashboard</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow chosen">
+<span>Manage</span><span>Add Roles and Features</span>
+</div>
+<div class="mockrow">
+<span>Server selection</span><span>DC01</span>
+</div>
+<div class="mockrow">
+<span>Installation type</span><span>Role-based or feature-based</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>Windows Server · Add Roles and Features
+Wizard</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow">
+<span>Server Roles</span><span>Select server roles</span>
+</div>
+<div class="mockrow chosen">
+<span>Active Directory Domain Services</span><span>☑ Selected</span>
+</div>
+<div class="mockrow">
+<span>Add Features</span><span>Include management tools</span>
+</div>
+<div class="mockrow">
+<span>Confirmation</span><span>Install</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<p><strong>Option B – PowerShell:</strong></p>
+<pre class="powershell"><code>Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools</code></pre>
+<pre class="powershell"><code>Get-WindowsFeature AD-Domain-Services</code></pre>
+<p>Expected: Installed. Installing AD DS does not automatically create a
+domain. Choose one installation method.</p>
+<h2 id="step-12-promote-dc01-to-a-domain-controller">Step 12 – Promote
+DC01 to a domain controller</h2><section class="brief"><div class="overline">BEFORE THE DEMO · DC01 Server Manager</div><p><b>What:</b> Promote DC01 and create a new forest.</p><p><b>Why and how:</b> Sets up the first AD directory, authentication and DNS records; the server restarts.</p><p><b>Success checkpoint:</b> corp.example.test forest and CORP domain.</p><label><input class="step-task" type="checkbox" data-step="12"> Step 12 completed</label></section><figure class="guide"><div class="guide-title">🖥 Promotion wizard — every screen</div><ol><li>Server Manager notification flag → Promote this server to a domain controller.</li><li>Deployment Configuration → Add a new forest → <b>corp.example.test</b>.</li><li>Domain Controller Options → Windows Server 2016 functional levels, DNS and GC enabled; set a unique DSRM password.</li><li>DNS Options → yellow delegation warning in this isolated new forest is expected; leave Create DNS delegation unchecked → Next.</li><li>Additional Options → NetBIOS name <b>CORP</b>.</li><li>Paths → keep default NTDS database/log and SYSVOL folders.</li><li>Review Options → Next → Prerequisites Check. Only install when all blocking prerequisite errors are resolved.</li><li>Install → automatic reboot → reconnect.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure><div class="notice">Observed warning: “A delegation for this DNS server cannot be created because the authoritative parent zone cannot be found.” For this new isolated .test forest, no parent delegation is required. Do not dismiss unrelated errors.</div>
+<p><strong>Option A – GUI:</strong> Server Manager notification flag →
+Promote this server to a domain controller → Add a new forest → root
+domain corp.example.test.</p>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>Windows Server · AD DS Configuration
+Wizard</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow">
+<span>Deployment configuration</span><span>◉ Add a new forest</span>
+</div>
+<div class="mockrow chosen">
+<span>Root domain name</span><span>corp.example.test</span>
+</div>
+<div class="mockrow">
+<span>DNS Server / Global Catalog</span><span>☑ Enabled</span>
+</div>
+<div class="mockrow">
+<span>NetBIOS name</span><span>CORP</span>
+</div>
+<div class="mockrow">
+<span>Prerequisites Check</span><span>Install</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Forest functional level</td>
+<td>Windows Server 2016</td>
+</tr>
+<tr class="even">
+<td>Domain functional level</td>
+<td>Windows Server 2016</td>
+</tr>
+<tr class="odd">
+<td>DNS Server</td>
+<td>Enabled</td>
+</tr>
+<tr class="even">
+<td>Global Catalog</td>
+<td>Enabled</td>
+</tr>
+<tr class="odd">
+<td>DSRM password</td>
+<td>Strong unique password</td>
+</tr>
+</tbody>
+</table>
+<p>Windows Server 2022 supports Windows Server 2016 as its highest AD
+functional level. Continue: DNS Options → Additional Options (NetBIOS
+CORP) → Paths → Review Options → Prerequisites Check → Install. The
+server restarts.</p>
+<p><strong>Option B – PowerShell:</strong></p>
+<pre class="powershell"><code>$DSRMPassword = Read-Host &quot;Enter a strong DSRM password&quot; -AsSecureString</code></pre>
+<pre class="powershell"><code>Install-ADDSForest -DomainName &quot;corp.example.test&quot; -DomainNetbiosName &quot;CORP&quot; -InstallDns -SafeModeAdministratorPassword $DSRMPassword -Force</code></pre>
+<p>Use either GUI or PowerShell, not both. Install-ADDSForest creates
+the domain forest and promotes DC01.</p>
+<h2 id="step-13-reconnect">Step 13 – Reconnect</h2><section class="brief"><div class="overline">BEFORE THE DEMO · Fleet Manager / DC01</div><p><b>What:</b> Reconnect after promotion.</p><p><b>Why and how:</b> Login context is now the new domain; DSRM is for recovery, not ordinary sign-in.</p><p><b>Success checkpoint:</b> CORP\Administrator opens desktop.</p><label><input class="step-task" type="checkbox" data-step="13"> Step 13 completed</label></section><p>Username: <code>CORP\Administrator</code>; Password: original DC01 local Administrator password from before promotion. Do not use the DSRM password. Wait for SSM Online after reboot.</p>
+<p>Use <code>CORP\Administrator</code> and the original DC01 Administrator password for the new
+domain’s built-in Administrator. DSRM is a separate recovery password,
+not the normal domain login password.</p>
+<h2 id="step-14-verify-active-directory-domain">Step 14 – Verify Active
+Directory domain</h2><section class="brief"><div class="overline">BEFORE THE DEMO · DC01 GUI / optional CMD</div><p><b>What:</b> Validate the domain and health.</p><p><b>Why and how:</b> Check directory, service discovery and essential SYSVOL/NETLOGON readiness rather than trusting only the role install.</p><p><b>Success checkpoint:</b> ADUC opens; domain controller advertises and DNS works; investigate unresolved errors.</p><label><input class="step-task" type="checkbox" data-step="14"> Step 14 completed</label></section><figure class="guide"><div class="guide-title">🖥 GUI verification (no shell)</div><ol><li>Server Manager → Tools → Active Directory Users and Computers → expand corp.example.test → Domain Controllers → DC01.</li><li>Server Manager → Tools → Active Directory Domains and Trusts: verify domain/forest.</li><li>Tools → Services: check Active Directory Domain Services, DNS Server, DFS Replication and Netlogon.</li><li>Tools → Computer Management → Shared Folders → Shares: check SYSVOL and NETLOGON.</li><li>Tools → Event Viewer → Applications and Services Logs → DFS Replication: inspect latest events.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure><p><b>Optional CMD alternatives:</b> run one at a time on DC01 as Administrator. Environment variables reflect the logged-on user, not a substitute for all AD properties.</p><pre class="cmd"><code>echo %USERDNSDOMAIN%
+echo %USERDOMAIN%
+nltest /dsgetdc:corp.example.test
+nltest /domain_trusts /all_trusts
+net share
+dcdiag /test:Advertising
+dcdiag /test:SysVolCheck
+dcdiag /test:NetLogons
+dcdiag /test:DNS</code></pre><div class="notice">Observed dcdiag /q: DFSREvent failed (recent SYSVOL warnings) and SystemLog failed (DCOM StartMenuExperienceHost event 0x00002711). Do not reinstall AD. See the incident playbook for checks; the chat did not establish that these historical warnings were cleared.</div>
+<p>Inside DC01:</p>
+<pre class="powershell"><code>Get-ADDomain</code></pre>
+<pre class="powershell"><code>Get-ADForest</code></pre>
+<pre class="powershell"><code>Get-ADDomainController</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Expected value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DNSRoot</td>
+<td>corp.example.test</td>
+</tr>
+<tr class="even">
+<td>NetBIOSName</td>
+<td>CORP</td>
+</tr>
+<tr class="odd">
+<td>Domain Controller</td>
+<td>DC01</td>
+</tr>
+<tr class="even">
+<td>IPv4Address</td>
+<td>10.40.1.10</td>
+</tr>
+</tbody>
+</table>
+<p>Open Active Directory Users and Computers (ADUC):</p>
+<pre class="powershell"><code>dsa.msc</code></pre>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>Windows Server · Active Directory Users and
+Computers</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow">
+<span>▼ corp.example.test</span><span>Domain</span>
+</div>
+<div class="mockrow">
+<span>　📁 Builtin</span><span>Container</span>
+</div>
+<div class="mockrow">
+<span>　📁 Computers</span><span>Container</span>
+</div>
+<div class="mockrow chosen">
+<span>　📁 Domain Controllers</span><span>DC01</span>
+</div>
+<div class="mockrow">
+<span>　📁 Users</span><span>Container</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<p>Observe Computers, Users, Domain Controllers, and Builtin
+containers.</p>
+<h2 id="step-15-configure-dns">Step 15 – Configure DNS</h2><section class="brief"><div class="overline">BEFORE THE DEMO · DC01 DNS Manager</div><p><b>What:</b> Configure and validate DNS forwarding.</p><p><b>Why and how:</b> APP01 must find DC01 through AD DNS, while external AWS API names are forwarded to Amazon DNS.</p><p><b>Success checkpoint:</b> AD service record exists, forwarder is 10.40.0.2, simple/recursive tests pass.</p><label><input class="step-task" type="checkbox" data-step="15"> Step 15 completed</label></section><figure class="guide"><div class="guide-title">🖥 DNS Manager — open the CORRECT Properties menu</div><ol><li>Server Manager → Tools → DNS.</li><li>In the LEFT tree, expand DNS and select the server node <b>DC01</b> (not Forward Lookup Zones, not a zone, not the DNS root). Right-click DC01 → Properties. If the tree is collapsed, expand it.</li><li>Select Forwarders tab → Edit → enter <b>10.40.0.2</b> → OK → Apply → OK. If already present, leave it.</li><li>Expand Forward Lookup Zones → _msdcs.corp.example.test → dc → _tcp. Verify the LDAP SRV record points to dc01.corp.example.test, port 389.</li><li>DC01 Properties → Monitoring → select simple and recursive query → Test Now. Both should pass; they do not test specific AWS hostnames.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure><figure class="guide"><div class="guide-title">🖥 Verify DC01 DNS client, not just forwarder</div><ol><li>Control Panel → Network and Internet → Network and Sharing Center → Change adapter settings.</li><li>Right-click active Ethernet → Properties → Internet Protocol Version 4 (TCP/IPv4) → Properties.</li><li>Preserve the EC2-assigned IP and gateway configuration. DC01 should point its DNS client at its own AD DNS service (10.40.1.10, or already-working loopback). Do not use the AWS resolver as an alternate client DNS.</li><li>Confirm settings without disabling the adapter. On APP01 the automation sets DNS later.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure><p>Optional CMD:</p><pre class="cmd"><code>dnscmd localhost /resetforwarders 10.40.0.2
+ipconfig /all
+nslookup -type=SRV _ldap._tcp.dc._msdcs.corp.example.test 10.40.1.10
+nslookup ssm.ap-south-1.amazonaws.com 10.40.1.10
+nslookup secretsmanager.ap-south-1.amazonaws.com 10.40.1.10</code></pre><div class="notice">The dnscmd command replaces the forwarder list. Choose GUI OR CMD for changing it. AWS VPC base address + 2 = 10.40.0.2; this is not the DC private address.</div>
+<figure class="diagram">
+<svg viewBox="0 0 900 280" role="img" aria-label="AD DNS discovery and forwarding" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#52758f"/></marker></defs><rect x="35" y="60" width="240" height="90" rx="12" fill="#187c59"/><text x="155.0" y="100.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">APP01</text><text x="155.0" y="124.0" fill="white" text-anchor="middle" font-size="14">DNS
+client
+10.40.1.20</text><rect x="625" y="60" width="240" height="90" rx="12" fill="#1260a5"/><text x="745.0" y="100.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">DC01</text><text x="745.0" y="124.0" fill="white" text-anchor="middle" font-size="14">AD
+DNS
+10.40.1.10</text><path d="M275 80 L625 80" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><text x="450" y="69" fill="#33536a" font-size="15" text-anchor="middle">Find
+domain controller (SRV
+record)</text><path d="M625 127 L275 127" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><text x="450" y="155" fill="#33536a" font-size="15" text-anchor="middle">Returns
+DC
+address</text><path d="M745 150 L745 198" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><rect x="610" y="200" width="270" height="65" rx="12" fill="#65758b"/><text x="745.0" y="227.5" fill="white" text-anchor="middle" font-size="18" font-weight="bold">VPC
+DNS</text><text x="745.0" y="251.5" fill="white" text-anchor="middle" font-size="14">10.40.0.2
+• external queries</text>
+</svg>
+<figcaption>
+AD DNS discovery and forwarding
+</figcaption>
+</figure>
+<p>Active Directory uses DNS SRV records to discover DCs. Configure DC01
+to forward non-domain queries to the AWS VPC resolver:</p>
+<pre class="powershell"><code>Set-DnsServerForwarder -IPAddress &quot;10.40.0.2&quot;</code></pre>
+<pre class="powershell"><code>Resolve-DnsName -Type SRV &quot;_ldap._tcp.dc._msdcs.corp.example.test&quot;</code></pre>
+<pre class="powershell"><code>Resolve-DnsName &quot;ssm.ap-south-1.amazonaws.com&quot;</code></pre>
+<p>The latter verifies external DNS resolution for AWS services. After
+promotion, verify DC01’s DNS client points at its own AD DNS service.
+Keep the EC2-assigned private IP configuration unchanged.</p>
+<h1 id="phase-3-prepare-for-automated-domain-joining">Phase 3 – Prepare
+for automated domain joining</h1>
+<h2 id="step-16-create-temporary-domain-join-account">Step 16 – Create
+temporary domain-join account</h2><section class="brief"><div class="overline">BEFORE THE DEMO · DC01 ADUC</div><p><b>What:</b> Create a dedicated temporary join identity.</p><p><b>Why and how:</b> Avoid domain admin credentials; ensure the user can create a computer account and is not required to change password at next logon.</p><p><b>Success checkpoint:</b> svc-domainjoin enabled, appropriate join rights.</p><label><input class="step-task" type="checkbox" data-step="16"> Step 16 completed</label></section><figure class="guide"><div class="guide-title">🖥 Create the temporary AD user without PowerShell</div><ol><li>DC01 Server Manager → Tools → Active Directory Users and Computers.</li><li>Expand corp.example.test → Users → right-click → New → User.</li><li>First name Terraform, last name Domain Join, user logon name <b>svc-domainjoin</b>, suffix @corp.example.test.</li><li>Next → strong unique password and confirmation. <b>Uncheck User must change password at next logon.</b> Keep account enabled and normal password expiry.</li><li>Finish → account Properties → Account tab: verify no mandatory password change. Do not add to Domain Admins.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure><p>For a fresh lab, default machine-account quota may allow this join; confirm it or explicitly delegate create computer objects in a designated OU. If the quota is zero, do not elevate to Domain Admin; use delegated permissions.</p>
+<p><strong>Where:</strong> DC01, administrator PowerShell.</p>
+<pre class="powershell"><code>$JoinPassword = Read-Host &quot;Enter a strong domain join account password&quot; -AsSecureString</code></pre>
+<pre class="powershell"><code>New-ADUser -Name &quot;Terraform Domain Join&quot; -SamAccountName &quot;svc-domainjoin&quot; -UserPrincipalName &quot;svc-domainjoin@corp.example.test&quot; -AccountPassword $JoinPassword -Enabled $true</code></pre>
+<pre class="powershell"><code>Get-ADUser -Identity &quot;svc-domainjoin&quot;</code></pre>
+<pre class="powershell"><code>Get-ADObject -Identity (Get-ADDomain).DistinguishedName -Properties &quot;ms-DS-MachineAccountQuota&quot; | Select-Object &quot;ms-DS-MachineAccountQuota&quot;</code></pre>
+<p>Default fresh-domain quota commonly allows authenticated users to
+join up to 10 computers. This lab uses one. In hardened environments,
+use explicitly delegated Create Computer Objects permissions in a
+designated OU. Do not add svc-domainjoin to Domain Admins.</p>
+<h2 id="step-17-store-credentials-in-aws-secrets-manager">Step 17 –
+Store credentials in AWS Secrets Manager</h2><section class="brief"><div class="overline">BEFORE THE DEMO · AWS Secrets Manager</div><p><b>What:</b> Store join credential outside code.</p><p><b>Why and how:</b> APP01 retrieves the current secret with its own IAM role. Terraform stores only the secret reference.</p><p><b>Success checkpoint:</b> Correct JSON keys username/password and full ARN.</p><label><input class="step-task" type="checkbox" data-step="17"> Step 17 completed</label></section><figure class="guide"><div class="guide-title">🖥 Secrets Manager — required field names</div><ol><li>Mumbai region → Secrets Manager → Store a new secret.</li><li>Other type of secret → Key/value pairs.</li><li>Key <b>username</b> → svc-domainjoin@corp.example.test. Key <b>password</b> → the actual matching password (not a placeholder).</li><li>Encryption key aws/secretsmanager → Next → name abc/domain-join → optional Project tag.</li><li>Leave rotation disabled only for this temporary lab → Store → copy complete ARN.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure><pre class="json"><code>{
+  &quot;username&quot;: &quot;svc-domainjoin@corp.example.test&quot;,
+  &quot;password&quot;: &quot;REPLACE_WITH_ACTUAL_PASSWORD&quot;
+}</code></pre><div class="notice">Observed: missing or mismatched keys caused “Join secret lacks username or password.” Never paste the actual value in this HTML, terminal history, screenshots, or GitHub. If editing the secret, use Retrieve secret value → Edit → Save. The same ARN still points to the latest AWSCURRENT version.</div>
+<figure class="diagram">
+<svg viewBox="0 0 900 310" role="img" aria-label="Secret retrieval: Terraform knows only ARN; APP01 IAM role retrieves credentials" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#52758f"/></marker></defs><rect x="40" y="35" width="265" height="72" rx="12" fill="#6843a3"/><text x="172.5" y="66.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">Terraform</text><text x="172.5" y="90.0" fill="white" text-anchor="middle" font-size="14">Secret
+ARN
+only</text><rect x="595" y="35" width="265" height="72" rx="12" fill="#b65e13"/><text x="727.5" y="66.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">Secrets
+Manager</text><text x="727.5" y="90.0" fill="white" text-anchor="middle" font-size="14">Encrypted
+secret</text><rect x="312" y="222" width="276" height="72" rx="12" fill="#187c59"/><text x="450.0" y="253.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">APP01</text><text x="450.0" y="277.0" fill="white" text-anchor="middle" font-size="14">IAM
+role +
+PowerShell</text><path d="M173 107 L391 222" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><text x="250" y="160" fill="#33536a" font-size="15" text-anchor="middle">Configure</text><path d="M727 107 L509 222" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><text x="650" y="160" fill="#33536a" font-size="15" text-anchor="middle">Retrieve
+at runtime</text>
+</svg>
+<figcaption>
+Secret retrieval: Terraform knows only ARN; APP01 IAM role retrieves
+credentials
+</figcaption>
+</figure>
+<p>Terraform stores only the ARN, never the password. APP01 retrieves
+credentials at runtime using its IAM role.</p>
+<p><strong>AWS Console:</strong> Secrets Manager → Store a new secret →
+Other type of secret → encryption key aws/secretsmanager.</p>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>AWS Secrets Manager · Store a new
+secret</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow">
+<span>Secret type</span><span>Other type of secret</span>
+</div>
+<div class="mockrow">
+<span>Encryption key</span><span>aws/secretsmanager</span>
+</div>
+<div class="mockrow">
+<span>username</span><span>svc-domainjoin@corp.example.test</span>
+</div>
+<div class="mockrow">
+<span>password</span><span>••••••••••••</span>
+</div>
+<div class="mockrow chosen">
+<span>Secret name</span><span>abc/domain-join</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>username</td>
+<td>svc-domainjoin@corp.example.test</td>
+</tr>
+<tr class="even">
+<td>password</td>
+<td>Actual strong password created in Step 16</td>
+</tr>
+</tbody>
+</table>
+<p>Name: abc/domain-join. Keep rotation disabled for this temporary lab.
+Complete creation and copy full ARN:</p>
+<pre class="text"><code>arn:aws:secretsmanager:ap-south-1:ACCOUNT_ID:secret:abc/domain-join-XXXXXX</code></pre>
+<h1 id="phase-4-automate-domain-joining-and-iis-role-installation">Phase
+4 – Automate domain joining and IIS role installation</h1>
+<h2 id="step-18-create-configure-web.ps1">Step 18 – Create
+configure-web.ps1</h2><section class="brief"><div class="overline">BEFORE THE DEMO · Laptop VS Code / AWS console</div><p><b>What:</b> Write automation and test the engine.</p><p><b>Why and how:</b> SSM executes PowerShell inside APP01; a hung desktop shell is not proof the engine is broken. Reboot and rerun safely.</p><p><b>Success checkpoint:</b> Preflight succeeds; script saved, not run on laptop.</p><label><input class="step-task" type="checkbox" data-step="18"> Step 18 completed</label></section><figure class="guide"><div class="guide-title">🖥 Preflight from the AWS console — target APP01 only</div><ol><li>Systems Manager → Run Command → Run command.</li><li>Select AWS-RunPowerShellScript. Paste the two read-only commands below.</li><li>Targets → Choose instances manually → APP01 only → Run.</li><li>Open the command output. Confirm PowerShell engine and Get-SECSecretValue cmdlet available. If absent, investigate the Windows AMI/module before proceeding.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure><pre class="powershell"><code>Write-Output &quot;PowerShell is working&quot;
+Get-Command Get-SECSecretValue -ErrorAction Stop</code></pre><p>The code below is saved on the laptop in VS Code; do not run the domain join script on the laptop or DC01.</p>
+<p><strong>Where:</strong> VS Code on Windows laptop.</p>
+<figure class="diagram">
+<div class="figtitle">
+Idempotent SSM script: restart and resume
+</div>
+<div class="flow">
+<div class="flowstep">
+<b>1</b>
+<div>
+<strong>Configure DNS</strong><small>APP01 uses DC01; check SRV
+record.</small>
+</div>
+</div>
+<div class="down">
+↓
+</div>
+<div class="flowstep">
+<b>2</b>
+<div>
+<strong>Already joined?</strong><small>If no: retrieve secret, join and
+rename, exit 3010; resume after reboot.</small>
+</div>
+</div>
+<div class="down">
+↓
+</div>
+<div class="flowstep">
+<b>3</b>
+<div>
+<strong>Verify domain trust</strong><small>If wrong domain or failed
+secure channel: stop.</small>
+</div>
+</div>
+<div class="down">
+↓
+</div>
+<div class="flowstep">
+<b>4</b>
+<div>
+<strong>Install IIS only if missing</strong><small>Restart if required,
+start W3SVC.</small>
+</div>
+</div>
+<div class="down">
+↓
+</div>
+<div class="flowstep">
+<b>5</b>
+<div>
+<strong>Deploy employee portal</strong><small>Verify HTTP 200 and return
+exit 0.</small>
+</div>
+</div>
+</div>
+</figure>
+<p>The script configures DNS, reads credentials, joins and renames
+APP01, restarts, verifies secure channel, installs IIS, deploys an
+employee portal and verifies HTTP 200.</p>
+<p><strong>Complete file: configure-web.ps1</strong></p>
+<pre class="powershell"><code>$ErrorActionPreference = &quot;Stop&quot;
+$DomainName = &quot;corp.example.test&quot;
+$DomainControllerIP = &quot;10.40.1.10&quot;
+$AppServerIP = &quot;10.40.1.20&quot;
+$ComputerName = &quot;APP01&quot;
+$SecretArn = &quot;__SECRET_ARN__&quot;
+$Region = &quot;__AWS_REGION__&quot;
+
+Write-Output &quot;Starting post-provisioning configuration&quot;
+
+# 1. Identify network adapter
+$Adapter = Get-NetIPConfiguration |
+    Where-Object {
+        $_.IPv4Address.IPAddress -contains $AppServerIP
+    } |
+    Select-Object -First 1
+if (-not $Adapter) {
+    throw &quot;Application network adapter not found.&quot;
+}
+
+# 2. Configure Active Directory DNS
+Set-DnsClientServerAddress -InterfaceIndex $Adapter.InterfaceIndex -ServerAddresses $DomainControllerIP
+Clear-DnsClientCache
+Write-Output &quot;Active Directory DNS configured&quot;
+
+# 3. Verify domain discovery
+Resolve-DnsName -Type SRV -Name &quot;_ldap._tcp.dc._msdcs.$DomainName&quot; | Out-Null
+
+# 4. Check existing domain membership
+$Computer = Get-CimInstance Win32_ComputerSystem
+if ($Computer.PartOfDomain -and $Computer.Domain -ne $DomainName) {
+    throw &quot;Computer belongs to a different domain.&quot;
+}
+
+# 5. Join domain only if required
+if (-not $Computer.PartOfDomain) {
+    Write-Output &quot;Computer is not joined to domain&quot;
+    if (-not (Get-Command Get-SECSecretValue -ErrorAction SilentlyContinue)) {
+        throw &quot;AWS Secrets Manager PowerShell cmdlet is unavailable.&quot;
+    }
+
+    # Retry briefly to allow IAM policy propagation.
+    $Secret = $null
+    for ($Attempt = 1; $Attempt -le 6; $Attempt++) {
+        try {
+            $Secret = Get-SECSecretValue -SecretId $SecretArn -Region $Region -Select SecretString | ConvertFrom-Json
+            break
+        } catch {
+            if ($Attempt -eq 6) { throw }
+            Start-Sleep -Seconds 10
+        }
+    }
+    if (-not $Secret.username -or -not $Secret.password) {
+        throw &quot;Join secret lacks username or password.&quot;
+    }
+
+    $SecurePassword = ConvertTo-SecureString $Secret.password -AsPlainText -Force
+    $Credential = [System.Management.Automation.PSCredential]::new($Secret.username, $SecurePassword)
+    Add-Computer -DomainName $DomainName -Credential $Credential -NewName $ComputerName -Force -ErrorAction Stop
+    Remove-Variable Secret, SecurePassword, Credential
+    Write-Output &quot;Domain join completed. Restart required.&quot;
+    exit 3010
+}
+
+# 6. Verify domain trust after restart
+$TrustVerified = $false
+for ($Attempt = 1; $Attempt -le 12; $Attempt++) {
+    if (Test-ComputerSecureChannel -ErrorAction SilentlyContinue) {
+        $TrustVerified = $true
+        break
+    }
+    Start-Sleep -Seconds 10
+}
+if (-not $TrustVerified) {
+    throw &quot;Domain secure channel verification failed.&quot;
+}
+Write-Output &quot;Domain membership verified&quot;
+
+# 7. Install IIS if not already installed
+$IIS = Get-WindowsFeature -Name Web-Server
+if (-not $IIS.Installed) {
+    $Result = Install-WindowsFeature -Name Web-Server -IncludeManagementTools
+    if (-not $Result.Success) {
+        throw &quot;IIS installation failed.&quot;
+    }
+    if ($Result.RestartNeeded -eq &quot;Yes&quot;) {
+        exit 3010
+    }
+}
+Write-Output &quot;IIS role installed&quot;
+
+# 8. Start the IIS service
+Set-Service -Name W3SVC -StartupType Automatic
+Start-Service -Name W3SVC
+
+# 9. Create sample employee portal
+$HTML = @&quot;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;ABC Technologies Employee Portal&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial; background: #eef2f7; color: #172554; text-align: center; padding: 60px; }
+        main { background: white; padding: 40px; border-radius: 15px; max-width: 700px; margin: auto; }
+        h1 { color: #1d4ed8; }
+        .success { color: #15803d; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+    &lt;h1&gt;ABC Technologies&lt;/h1&gt;
+    &lt;h2&gt;Internal Employee Portal&lt;/h2&gt;
+    &lt;p&gt;Server: $env:COMPUTERNAME&lt;/p&gt;
+    &lt;p&gt;Domain: $DomainName&lt;/p&gt;
+    &lt;h3 class=&quot;success&quot;&gt;Domain Joined Successfully&lt;/h3&gt;
+    &lt;h3 class=&quot;success&quot;&gt;IIS Role Installation Successful&lt;/h3&gt;
+    &lt;p&gt;Provisioned using Terraform&lt;/p&gt;
+    &lt;p&gt;Configured using AWS Systems Manager&lt;/p&gt;
+&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&quot;@
+Set-Content -Path &quot;C:\inetpub\wwwroot\index.html&quot; -Value $HTML -Encoding UTF8
+
+# 10. Verify website
+$Response = Invoke-WebRequest -Uri &quot;http://localhost/index.html&quot; -UseBasicParsing
+if ($Response.StatusCode -ne 200) {
+    throw &quot;Website health check failed.&quot;
+}
+Write-Output &quot;Website HTTP Status: 200&quot;
+Write-Output &quot;Post-provisioning configuration successful&quot;
+exit 0
+</code></pre>
+<p><strong>Why exit 3010?</strong> AWS SSM interprets this Windows exit
+code as a reboot request and reruns the script after the reboot. The
+script checks current state, so the join and role installation do not
+repeat unnecessarily. This is <strong>idempotent
+automation</strong>.</p>
+<h2 id="step-19-create-post-provision.tf">Step 19 – Create
+post-provision.tf</h2><section class="brief"><div class="overline">BEFORE THE DEMO · Laptop VS Code</div><p><b>What:</b> Link Terraform, IAM, SSM document and APP01 association.</p><p><b>Why and how:</b> Only APP01 receives scoped secret access and the guest configuration is triggered in the intended order.</p><p><b>Success checkpoint:</b> Three new resources defined; original servers preserved.</p><label><input class="step-task" type="checkbox" data-step="19"> Step 19 completed</label></section>
+<p>Terraform lacks a native domain-join resource for self-managed
+Windows EC2. We create an SSM document and association with PowerShell
+to configure the operating system.</p>
+<p><strong>Complete file: post-provision.tf</strong></p>
+<pre class="hcl"><code>variable &quot;join_secret_arn&quot; {
+  type        = string
+  default     = &quot;&quot;
+  description = &quot;ARN of the temporary domain join secret&quot;
+}
+
+resource &quot;aws_iam_role_policy&quot; &quot;domain_join_secret&quot; {
+  count = var.join_secret_arn != &quot;&quot; ? 1 : 0
+  name = &quot;abc-domain-join-secret-access&quot;
+  role = aws_iam_role.ec2[&quot;app&quot;].name
+  policy = jsonencode({
+    Version = &quot;2012-10-17&quot;
+    Statement = [{
+      Effect   = &quot;Allow&quot;
+      Action   = &quot;secretsmanager:GetSecretValue&quot;
+      Resource = var.join_secret_arn
+    }]
+  })
+}
+
+resource &quot;aws_ssm_document&quot; &quot;configure_web&quot; {
+  count = var.join_secret_arn != &quot;&quot; ? 1 : 0
+  name            = &quot;ABC-DomainJoin-InstallIIS&quot;
+  document_type   = &quot;Command&quot;
+  document_format = &quot;JSON&quot;
+  content = jsonencode({
+    schemaVersion = &quot;2.2&quot;
+    description = &quot;Join Windows domain and install IIS&quot;
+    mainSteps = [{
+      action = &quot;aws:runPowerShellScript&quot;
+      name   = &quot;ConfigureApplicationServer&quot;
+      inputs = {
+        timeoutSeconds = &quot;1200&quot;
+        runCommand = split(&quot;\n&quot;, replace(
+          replace(
+            replace(file(&quot;${path.module}/configure-web.ps1&quot;), &quot;\r\n&quot;, &quot;\n&quot;),
+            &quot;__SECRET_ARN__&quot;,
+            var.join_secret_arn
+          ),
+          &quot;__AWS_REGION__&quot;,
+          var.region
+        ))
+      }
+    }]
+  })
+}
+
+resource &quot;aws_ssm_association&quot; &quot;configure_web&quot; {
+  count = var.join_secret_arn != &quot;&quot; ? 1 : 0
+  name             = aws_ssm_document.configure_web[0].name
+  association_name = &quot;ABC-Configure-APP01&quot;
+  targets {
+    key    = &quot;InstanceIds&quot;
+    values = [aws_instance.windows[&quot;app&quot;].id]
+  }
+  wait_for_success_timeout_seconds = 1800
+  depends_on = [
+    aws_iam_role_policy.domain_join_secret,
+    aws_iam_role_policy_attachment.ssm
+  ]
+}
+
+output &quot;configuration_association_id&quot; {
+  value = try(aws_ssm_association.configure_web[0].association_id, null)
+}
+</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>aws_iam_role_policy</td>
+<td>Grants APP01 secret access only to the specified secret</td>
+</tr>
+<tr class="even">
+<td>aws_ssm_document</td>
+<td>Defines the PowerShell automation</td>
+</tr>
+<tr class="odd">
+<td>aws_ssm_association</td>
+<td>Targets APP01 and executes configuration</td>
+</tr>
+<tr class="even">
+<td>depends_on</td>
+<td>Establishes resource creation dependencies</td>
+</tr>
+<tr class="odd">
+<td>wait_for_success_timeout_seconds</td>
+<td>Waits for successful association status</td>
+</tr>
+</tbody>
+</table>
+<p>State Manager runs the association upon creation by default. With no schedule, it runs when created; it may run again on changes or when explicitly applied. The secret uses the AWS
+managed encryption key; a customer-managed key would additionally need
+appropriate KMS permissions.</p>
+<h2 id="step-20-update-terraform.tfvars">Step 20 – Update
+terraform.tfvars</h2><section class="brief"><div class="overline">BEFORE THE DEMO · Laptop VS Code</div><p><b>What:</b> Activate the automation via secret ARN.</p><p><b>Why and how:</b> A nonempty ARN enables the conditional resources without copying secret contents into Terraform.</p><p><b>Success checkpoint:</b> Actual ARN appended; original AMI stays unchanged.</p><label><input class="step-task" type="checkbox" data-step="20"> Step 20 completed</label></section><div class="notice">Only append join_secret_arn to the existing terraform.tfvars. Do not replace your actual AMI with the example placeholder. A different AMI can force instance replacement.</div>
+<pre class="hcl"><code>region        = &quot;ap-south-1&quot;
+key_name      = &quot;abc-domain-key&quot;
+windows_ami   = &quot;ami-REPLACE_WITH_ACTUAL_ID&quot;
+instance_type = &quot;t3.medium&quot;
+
+join_secret_arn = &quot;arn:aws:secretsmanager:ap-south-1:ACCOUNT_ID:secret:abc/domain-join-XXXXXX&quot;</code></pre>
+<p>Use your actual AMI and full secret ARN. Never include the secret
+username/password values in tfvars.</p>
+<h2 id="step-21-execute-automation">Step 21 – Execute automation</h2><section class="brief"><div class="overline">BEFORE THE DEMO · Laptop terminal</div><p><b>What:</b> Execute the second Terraform apply.</p><p><b>Why and how:</b> Creates orchestration resources and SSM configures APP01, joins domain, reboots and installs IIS.</p><p><b>Success checkpoint:</b> No server replacement; association succeeds or error is inspected.</p><label><input class="step-task" type="checkbox" data-step="21"> Step 21 completed</label></section><p>Verify the same profile and directory first. A typical plan adds the IAM inline policy, SSM command document and association; do not accept any replacement of DC01 or APP01. If the wait times out, the resources may already exist: inspect State Manager instead of destroying the environment.</p><pre class="powershell"><code>aws sts get-caller-identity --profile devproacademy
+terraform init
+terraform fmt
+terraform validate
+terraform plan &quot;-out=post.tfplan&quot;</code></pre>
+<pre class="powershell"><code>terraform fmt</code></pre>
+<pre class="powershell"><code>terraform validate</code></pre>
+<pre class="powershell"><code>terraform plan &quot;-out=post.tfplan&quot;</code></pre>
+<p>The plan should add post-provisioning resources without replacing the
+EC2 instances.</p>
+<pre class="powershell"><code>terraform apply post.tfplan</code></pre>
+<p>Expected sequence: IAM permission → SSM document → association begins
+→ AD DNS configured → credentials retrieved → domain join and reboot →
+trust verified → IIS installed → website deployed → HTTP 200. Wait for
+the restart and installation.</p>
+<h1 id="phase-5-verify-automated-installation">Phase 5 – Verify
+automated installation</h1>
+<h2 id="step-22-check-systems-manager-association">Step 22 – Check
+Systems Manager association</h2><section class="brief"><div class="overline">BEFORE THE DEMO · AWS console</div><p><b>What:</b> Inspect State Manager status and output.</p><p><b>Why and how:</b> An EC2 running status is not evidence of operating-system automation success.</p><p><b>Success checkpoint:</b> Latest APP01 execution is Success; check output when available.</p><label><input class="step-task" type="checkbox" data-step="22"> Step 22 completed</label></section><figure class="guide"><div class="guide-title">🖥 State Manager execution drill-down</div><ol><li>Systems Manager → State Manager → Associations → ABC-Configure-APP01.</li><li>Execution history → latest execution → select the APP01 target.</li><li>Inspect status and any available detailed output. If failed, follow the incident playbook below.</li><li>After correcting a secret or AD setting, select the association → Apply association now. Wait for reboot/rerun and latest Success.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure><div class="notice">Observed: APP01 showed Running, Online, workgroup hostname EC2AMAZ-PP64P91.WORKGROUP, and association Failed. Running/Online means manageability only, not domain membership. Fleet Manager metadata can lag.</div>
+<p>AWS Systems Manager → State Manager → Associations →
+ABC-Configure-APP01 → execution history → latest execution and resource
+output.</p>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>AWS Systems Manager · State Manager
+associations</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow">
+<span>Association name</span><span>ABC-Configure-APP01</span>
+</div>
+<div class="mockrow">
+<span>Target</span><span>APP01</span>
+</div>
+<div class="mockrow chosen">
+<span>Execution status</span><span>Success (expected)</span>
+</div>
+<div class="mockrow">
+<span>Output</span><span>Domain membership verified</span>
+</div>
+<div class="mockrow">
+<span>Output</span><span>IIS role installed · HTTP 200</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<p>Expected status: Success. Output includes Domain membership verified,
+IIS role installed, Website HTTP Status: 200, Post-provisioning
+configuration successful.</p>
+<h2 id="step-23-verify-membership-on-app01">Step 23 – Verify membership
+on APP01</h2><section class="brief"><div class="overline">BEFORE THE DEMO · APP01 GUI / SSM</div><p><b>What:</b> Check actual Windows domain membership.</p><p><b>Why and how:</b> Verify full hostname and domain; secure-channel check is stronger than the name alone.</p><p><b>Success checkpoint:</b> APP01.corp.example.test and successful trust test.</p><label><input class="step-task" type="checkbox" data-step="23"> Step 23 completed</label></section><figure class="guide"><div class="guide-title">🖥 Verify APP01 through GUI</div><ol><li>Fleet Manager → APP01 → Node actions → Connect with Remote Desktop.</li><li>User credentials: <b>.\Administrator</b> and original APP01 Administrator password (not DC01 password), or Key pair with abc-domain-key.pem if initial password still works.</li><li>Server Manager → Local Server → check Computer name and Domain. Click computer name to open System Properties → Computer Name tab.</li><li>Expected full computer name APP01.corp.example.test and Domain corp.example.test. Verify trust from the SSM script output; GUI membership alone does not test secure channel.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure><div class="notice">Observed RDP failure: svc-domainjoin@corp.example.test was entered in Fleet Manager. That account is for automation, not remote desktop login. Do not add it to Remote Desktop Users or Domain Admins. Key pair or APP01 local Administrator is the recommended route. The chat shows the error and resolution guidance, not a confirmed successful subsequent login.</div>
+<p>Fleet Manager → APP01 → Remote Desktop using its own local
+Administrator credentials (use <code>.\Administrator</code> if needed), PowerShell as
+administrator.</p>
+<pre class="powershell"><code>hostname</code></pre>
+<pre class="powershell"><code>Get-CimInstance Win32_ComputerSystem | Select-Object Name, Domain, PartOfDomain</code></pre>
+<pre class="text"><code>Name   Domain              PartOfDomain
+----   ------              ------------
+APP01  corp.example.test   True</code></pre>
+<pre class="powershell"><code>Test-ComputerSecureChannel</code></pre>
+<p>Expected: True. This verifies the member server’s trust relationship,
+not just its recorded domain name.</p>
+<p>GUI: run sysdm.cpl and open Computer Name tab.</p>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>Windows Server · System Properties → Computer
+Name</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow">
+<span>Full computer name</span><span>APP01.corp.example.test</span>
+</div>
+<div class="mockrow chosen">
+<span>Domain</span><span>corp.example.test</span>
+</div>
+<div class="mockrow">
+<span>Member of</span><span>Domain</span>
+</div>
+<div class="mockrow">
+<span>Computer name</span><span>APP01</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<h2 id="step-24-verify-app01-in-active-directory">Step 24 – Verify APP01
+in Active Directory</h2><section class="brief"><div class="overline">BEFORE THE DEMO · DC01 ADUC</div><p><b>What:</b> Confirm the computer account on DC01.</p><p><b>Why and how:</b> The domain controller independently recognizes APP01 as a member.</p><p><b>Success checkpoint:</b> APP01 computer object visible and enabled.</p><label><input class="step-task" type="checkbox" data-step="24"> Step 24 completed</label></section><figure class="guide"><div class="guide-title">🖥 DC01 — verify APP01 computer object</div><ol><li>Server Manager → Tools → Active Directory Users and Computers.</li><li>Expand corp.example.test → Computers → APP01.</li><li>Double-click APP01 to view properties. DC01 is in Domain Controllers; svc-domainjoin is in Users.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure>
+<p><strong>Where:</strong> DC01.</p>
+<pre class="powershell"><code>Get-ADComputer -Identity &quot;APP01&quot; | Select-Object Name,DNSHostName,Enabled</code></pre>
+<pre class="text"><code>Name   DNSHostName              Enabled
+----   -----------              -------
+APP01  APP01.corp.example.test  True</code></pre>
+<p>Alternative: dsa.msc → corp.example.test → Computers.</p>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>Windows Server · Active Directory Users and
+Computers</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow">
+<span>▼ corp.example.test</span><span>Domain</span>
+</div>
+<div class="mockrow">
+<span>　📁 Domain Controllers</span><span>DC01</span>
+</div>
+<div class="mockrow">
+<span>　▼ Computers</span><span>Container</span>
+</div>
+<div class="mockrow chosen">
+<span>　　 APP01</span><span>Domain member • Enabled</span>
+</div>
+<div class="mockrow">
+<span>　📁 Users</span><span>svc-domainjoin</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<h2 id="step-25-verify-iis-server-role">Step 25 – Verify IIS Server
+role</h2><section class="brief"><div class="overline">BEFORE THE DEMO · APP01 Server Manager / IIS Manager</div><p><b>What:</b> Verify IIS role, service and default site.</p><p><b>Why and how:</b> A domain member does not automatically become a web server.</p><p><b>Success checkpoint:</b> IIS installed, W3SVC running, default site started.</p><label><input class="step-task" type="checkbox" data-step="25"> Step 25 completed</label></section><figure class="guide"><div class="guide-title">🖥 APP01 — check IIS role and runtime without commands</div><ol><li>Server Manager → Dashboard: IIS in left navigation.</li><li>Tools → Internet Information Services (IIS) Manager → APP01 → Sites → Default Web Site. Verify Started, HTTP port 80 and physical path C:\inetpub\wwwroot.</li><li>Tools → Services → World Wide Web Publishing Service. Verify Running / Automatic.</li><li>File Explorer → C:\inetpub\wwwroot → index.html; verify the deployed file.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure>
+<p><strong>Where:</strong> APP01, PowerShell.</p>
+<pre class="powershell"><code>Get-WindowsFeature -Name Web-Server</code></pre>
+<pre class="text"><code>Display Name        Name          Install State
+------------        ----          -------------
+Web Server (IIS)    Web-Server    Installed</code></pre>
+<pre class="powershell"><code>Get-Service W3SVC</code></pre>
+<pre class="text"><code>Status   Name    DisplayName
+------   ----    -----------
+Running  W3SVC   World Wide Web Publishing Service</code></pre>
+<pre class="powershell"><code>inetmgr</code></pre>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>Windows Server · Internet Information Services
+(IIS) Manager</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow">
+<span>▼ APP01</span><span>Server</span>
+</div>
+<div class="mockrow">
+<span>　▼ Sites</span><span>Web sites</span>
+</div>
+<div class="mockrow chosen">
+<span>　　Default Web Site</span><span>Started</span>
+</div>
+<div class="mockrow">
+<span>Physical path</span><span>C:</span>
+</div>
+<div class="mockrow">
+<span>HTTP binding</span><span>Port 80</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<h2 id="step-26-open-employee-portal">Step 26 – Open employee
+portal</h2><section class="brief"><div class="overline">BEFORE THE DEMO · APP01 and DC01 browser</div><p><b>What:</b> Open employee portal locally and privately from DC01.</p><p><b>Why and how:</b> Proves the website and internal connectivity, not AD website authentication.</p><p><b>Success checkpoint:</b> Expected portal and HTTP 200.</p><label><input class="step-task" type="checkbox" data-step="26"> Step 26 completed</label></section><p>Open Microsoft Edge inside APP01 (localhost) then inside DC01 (APP01 private IP). Do not use localhost on your own laptop. A browser rendering confirms the portal; script output verifies HTTP 200. No website domain-login implementation is included.</p>
+<p>On APP01 desktop, open Microsoft Edge to
+http://localhost/index.html.</p>
+<figure class="mock">
+<div class="mocktop">
+<span>← ↻</span><strong>http://localhost/index.html</strong>
+</div>
+<div class="portal">
+<div>
+<h2>
+ABC Technologies
+</h2>
+<h3>
+Internal Employee Portal
+</h3>
+<p>
+Server: APP01
+</p>
+<p>
+Domain: corp.example.test
+</p>
+<h3 class="okay">
+✓ Domain Joined Successfully
+</h3>
+<h3 class="okay">
+✓ IIS Role Installation Successful
+</h3>
+<p>
+Provisioned using Terraform · Configured using AWS Systems Manager
+</p>
+</div>
+</div>
+<figcaption>
+Expected website preview; not a live site.
+</figcaption>
+</figure>
+<p>From DC01, browse http://10.40.1.20/index.html or run:</p>
+<pre class="powershell"><code>(Invoke-WebRequest -Uri &quot;http://10.40.1.20/index.html&quot; -UseBasicParsing).StatusCode</code></pre>
+<p>Expected: 200. The website demonstrates internal deployment; IIS
+Active Directory-based website authentication has not been enabled.</p>
+<h1 id="alternative-demonstration-manual-domain-join-using-gui">7.
+Alternative demonstration – Manual domain join using GUI</h1>
+<p>Use this alternative on an unjoined APP01 instead of the automated
+join.</p>
+<h2 id="step-a-configure-dns">Step A – Configure DNS</h2>
+<p>On APP01, Windows+R → ncpa.cpl → active adapter → Properties → IPv4
+(TCP/IPv4) → Properties. Leave IP configuration unchanged. Select Use
+the following DNS server addresses and enter 10.40.1.10 as preferred DNS
+server.</p>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>Windows Server · Internet Protocol Version 4
+(TCP/IPv4) Properties</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow">
+<span>IP address configuration</span><span>Leave unchanged</span>
+</div>
+<div class="mockrow">
+<span>DNS</span><span>◉ Use the following DNS server addresses</span>
+</div>
+<div class="mockrow chosen">
+<span>Preferred DNS server</span><span>10.40.1.10</span>
+</div>
+<div class="mockrow">
+<span>Action</span><span>OK</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<h2 id="step-b-join-domain">Step B – Join domain</h2>
+<p>Windows+R → sysdm.cpl → Computer Name → Change. Enter APP01 and
+select Domain under Member of. Enter corp.example.test.</p>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>Windows Server · Computer Name/Domain
+Changes</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow">
+<span>Computer name</span><span>APP01</span>
+</div>
+<div class="mockrow">
+<span>Member of</span><span>◉ Domain</span>
+</div>
+<div class="mockrow chosen">
+<span>Domain</span><span>corp.example.test</span>
+</div>
+<div class="mockrow">
+<span>Action</span><span>OK → credentials → restart</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<p>Click OK, supply the temporary authorized domain-join credentials,
+and restart after the welcome message.</p>
+<figure class="mock">
+<div class="mocktop">
+<span>● ● ●</span><strong>Windows Server · Computer Name/Domain
+Changes</strong>
+</div>
+<div class="mockbody">
+<div class="mockrow chosen">
+<span>Information</span><span>Welcome to the corp.example.test
+domain.</span>
+</div>
+<div class="mockrow">
+<span>Action</span><span>OK and restart</span>
+</div>
+</div>
+<figcaption>
+Illustrative console view — use the labels in the instructions; actual
+UI may vary.
+</figcaption>
+</figure>
+<p>Equivalent PowerShell after configuring DNS:</p>
+<pre class="powershell"><code>$Credential = Get-Credential</code></pre>
+<pre class="powershell"><code>Add-Computer -DomainName &quot;corp.example.test&quot; -NewName &quot;APP01&quot; -Credential $Credential -Restart</code></pre>
+<p>Manual IIS role installation:</p>
+<pre class="powershell"><code>Install-WindowsFeature -Name Web-Server -IncludeManagementTools</code></pre>
+<p>The same OS operations are automated by Terraform + SSM in Phase
+4.</p>
+<h1 id="what-happens-internally-during-domain-join">8. What happens
+internally during domain join?</h1>
+<figure class="diagram">
+<svg viewBox="0 0 900 445" role="img" aria-label="Domain join message sequence" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#52758f"/></marker></defs><rect x="70" y="10" width="200" height="55" rx="12" fill="#187c59"/><text x="170.0" y="32.5" fill="white" text-anchor="middle" font-size="18" font-weight="bold">APP01</text><text x="170.0" y="56.5" fill="white" text-anchor="middle" font-size="14">Member
+server</text><rect x="630" y="10" width="200" height="55" rx="12" fill="#1260a5"/><text x="730.0" y="32.5" fill="white" text-anchor="middle" font-size="18" font-weight="bold">DC01</text><text x="730.0" y="56.5" fill="white" text-anchor="middle" font-size="14">AD
+Domain
+Controller</text><path stroke="#9faebe" stroke-dasharray="7 7" d="M170 65V430 M730 65V430"/><path d="M170 100 L730 100" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><text x="450" y="90" fill="#33536a" font-size="15" text-anchor="middle">1.
+DNS domain
+discovery</text><path d="M730 149 L170 149" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><text x="450" y="139" fill="#33536a" font-size="15" text-anchor="middle">2.
+DC
+discovered</text><path d="M170 198 L730 198" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><text x="450" y="188" fill="#33536a" font-size="15" text-anchor="middle">3.
+Authenticate authorized join
+account</text><path d="M730 247 L170 247" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><text x="450" y="237" fill="#33536a" font-size="15" text-anchor="middle">4.
+Computer account
+registered</text><path d="M170 296 L730 296" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><text x="450" y="286" fill="#33536a" font-size="15" text-anchor="middle">5.
+Establish secure
+channel</text><rect x="70" y="355" width="200" height="52" rx="12" fill="#b65e13"/><text x="170.0" y="376.0" fill="white" text-anchor="middle" font-size="18" font-weight="bold">6.
+Reboot</text><text x="170.0" y="400.0" fill="white" text-anchor="middle" font-size="14">Complete
+membership</text><path d="M730 425 L170 425" fill="none" stroke="#52758f" stroke-width="3" marker-end="url(#arr)"/><text x="450" y="416" fill="#33536a" font-size="15" text-anchor="middle">7.
+Apply domain policies</text>
+</svg>
+<figcaption>
+Domain join message sequence
+</figcaption>
+</figure>
+<ol type="1">
+<li>DNS discovery finds a domain controller.</li>
+<li>An authorized identity requests a domain join.</li>
+<li>Active Directory creates or uses a computer account.</li>
+<li>The server establishes a machine identity and secure channel.</li>
+<li>Windows restarts to complete the transition to membership.</li>
+<li>The member can receive applicable Group Policy.</li>
+</ol>
+<h1 id="which-tool-performs-which-activity">9. Which tool performs which
+activity?</h1>
+<figure class="diagram">
+<div class="figtitle">
+Technology responsibilities
+</div>
+<div class="tiles">
+<div class="tile">
+<div class="tileicon">
+🧱
+</div>
+<strong>Terraform</strong>
+<p>
+Provision AWS resources; declare automation
+</p>
+</div>
+<div class="tile">
+<div class="tileicon">
+⚙
+</div>
+<strong>AWS Systems Manager</strong>
+<p>
+Run scripts on managed EC2
+</p>
+</div>
+<div class="tile">
+<div class="tileicon">
+<blockquote>
+_
+</div>
+<strong>PowerShell</strong>
+<p>
+Configure Windows guest OS
+</p>
+</div>
+<div class="tile">
+<div class="tileicon">
+🔐
+</div>
+<strong>Secrets Manager</strong>
+<p>
+Retrieve temporary encrypted credentials
+</p>
+</div>
+</div>
+</figure>
+</blockquote>
+<p>Terraform orchestrates AWS infrastructure and declares
+post-provisioning automation. Systems Manager executes configuration on
+the instance; PowerShell configures DNS, domain joining, server roles
+and application deployment; Secrets Manager stores temporary
+credentials.</p>
+<h1 id="self-managed-active-directory-vs-aws-managed-microsoft-ad">10.
+Self-managed Active Directory vs AWS Managed Microsoft AD</h1>
+<figure class="diagram">
+<div class="figtitle">
+Self-managed and AWS managed directory approaches
+</div>
+<div class="tiles">
+<div class="tile">
+<div class="tileicon">
+🖥
+</div>
+<strong>Self-managed AD</strong>
+<p>
+EC2 DC01 → AD DS + DNS → APP01 and APP02
+</p>
+</div>
+<div class="tile">
+<div class="tileicon">
+☁
+</div>
+<strong>AWS Managed Microsoft AD</strong>
+<p>
+Directory Service → managed DCs → APP01 and APP02
+</p>
+</div>
+</div>
+</figure>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Self-managed AD (this lab)</th>
+<th>AWS Managed Microsoft AD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Install AD DS yourself</td>
+<td>AWS manages domain controllers</td>
+</tr>
+<tr class="even">
+<td>Manage domain controllers, patching and backups</td>
+<td>Managed availability and maintenance</td>
+</tr>
+<tr class="odd">
+<td>Full administrative control</td>
+<td>Delegated administrative access</td>
+</tr>
+<tr class="even">
+<td>Suitable for AD fundamentals</td>
+<td>Supports seamless EC2 domain join; enterprise cloud adoption</td>
+</tr>
+</tbody>
+</table>
+<p>Self-managed is useful for teaching how AD, DNS, domain joining and
+Windows roles interact.</p>
+<h1 id="troubleshooting-guide">11. Troubleshooting guide</h1>
+<h2 id="problem-1-fleet-manager-does-not-show-ec2">Problem 1 – Fleet
+Manager does not show EC2</h2>
+<pre class="powershell"><code>aws ssm describe-instance-information --region ap-south-1 --query &quot;InstanceInformationList[*].[InstanceId,PingStatus,PlatformName]&quot; --output table</code></pre>
+<p>Verify the instance is running, the correct region, instance profile
+and AmazonSSMManagedInstanceCore, outbound HTTPS and DNS. If accessible
+on Windows:</p>
+<pre class="powershell"><code>Get-Service AmazonSSMAgent</code></pre>
+<pre class="powershell"><code>Restart-Service AmazonSSMAgent</code></pre>
+<h2 id="problem-2-domain-could-not-be-contacted">Problem 2 – Domain
+could not be contacted</h2>
+<p>Check APP01 DNS points to 10.40.1.10, SRV lookup, LDAP (389),
+Kerberos (88) and Windows firewall.</p>
+<pre class="powershell"><code>Get-DnsClientServerAddress -AddressFamily IPv4</code></pre>
+<pre class="powershell"><code>Resolve-DnsName -Type SRV &quot;_ldap._tcp.dc._msdcs.corp.example.test&quot;</code></pre>
+<pre class="powershell"><code>Test-NetConnection 10.40.1.10 -Port 389</code></pre>
+<pre class="powershell"><code>Test-NetConnection 10.40.1.10 -Port 88</code></pre>
+<h2 id="problem-3-access-denied-on-domain-join">Problem 3 – Access
+denied on domain join</h2>
+<p>Check username/password, account enabled state, permissions to create
+computer accounts, quota, and conflicting existing APP01 computer
+object.</p>
+<pre class="powershell"><code>Get-Content &quot;C:\Windows\debug\NetSetup.log&quot; -Tail 50</code></pre>
+<h2 id="problem-4-secret-retrieval-fails">Problem 4 – Secret retrieval
+fails</h2>
+<p>Check ARN, APP01 IAM policy, region, encryption key, DNS and outbound
+HTTPS, and AWS PowerShell module availability.</p>
+<pre class="powershell"><code>Get-Command Get-SECSecretValue -ErrorAction SilentlyContinue</code></pre>
+<p>AWS Windows AMIs generally contain AWS Tools for PowerShell.
+Installed versions may vary. Allow IAM propagation; do not output
+credential contents.</p>
+<h2 id="problem-5-iis-website-not-working">Problem 5 – IIS website not
+working</h2>
+<pre class="powershell"><code>Get-WindowsFeature Web-Server</code></pre>
+<pre class="powershell"><code>Get-Service W3SVC</code></pre>
+<pre class="powershell"><code>Start-Service W3SVC</code></pre>
+<pre class="powershell"><code>Test-NetConnection localhost -Port 80</code></pre>
+<pre class="powershell"><code>Test-Path &quot;C:\inetpub\wwwroot\index.html&quot;</code></pre>
+<h2
+id="additional-terraform-plan-errors-in-windows-powershell">Additional –
+Terraform plan errors in Windows PowerShell</h2>
+<p>If no changes and undeclared variable warnings appear, check file
+names and location:</p>
+<pre class="powershell"><code>Get-Location</code></pre>
+<pre class="powershell"><code>Get-ChildItem -File | Select-Object Name,Length</code></pre>
+<p>Ensure main.tf is not empty or named main.tf.txt. Run terraform init
+before planning, then terraform validate. On PowerShell 5.1 quote
+complete flags with equals signs:</p>
+<pre class="powershell"><code>terraform init</code></pre>
+<pre class="powershell"><code>terraform validate</code></pre>
+<pre class="powershell"><code>terraform plan &quot;-out=infra.tfplan&quot;</code></pre>
+<p>If the post-provisioning association fails, inspect execution history
+before retrying; check whether the join already completed so that no
+unnecessary computer account reset is performed.</p>
+<h1 id="incident-playbook">Incident playbook — actual lab challenges &amp; resolutions</h1><p>Based on the conversation and supplied lab. Error text is abbreviated; private account identifiers and credential values are intentionally not included. A fix is marked as guidance unless later evidence confirmed progress.</p><div class="incident-grid"><article class="incident"><div class="overline">INCIDENT 01 · Step 1</div><h3>Wrong AWS profile / flag</h3><div class="error"><b>Observed:</b> aws login -profile devproacademy; STS returned the default identity</div><p><b>Resolution / next action:</b> Use --profile, set AWS_PROFILE and verify STS before apply. Renew only via configured login method.</p></article><article class="incident"><div class="overline">INCIDENT 02 · Step 7</div><h3>Terraform init / missing provider</h3><div class="error"><b>Observed:</b> required by this configuration but no version is selected</div><p><b>Resolution / next action:</b> Run terraform init in the correct project folder; do not delete state.</p></article><article class="incident"><div class="overline">INCIDENT 03 · Step 7</div><h3>PowerShell 5.1 saved plan syntax</h3><div class="error"><b>Observed:</b> Too many command line arguments from terraform plan -out=infra.tfplan</div><p><b>Resolution / next action:</b> Use terraform plan &quot;-out=infra.tfplan&quot;; validate and review.</p></article><article class="incident"><div class="overline">INCIDENT 04 · Step 7</div><h3>No changes + undeclared key_name</h3><div class="error"><b>Observed:</b> No changes; Value for undeclared variable key_name</div><p><b>Resolution / next action:</b> Confirm main.tf exists, is not .txt, has declared variables, and project/state/account are correct.</p></article><article class="incident"><div class="overline">INCIDENT 05 · Step 10</div><h3>CMD vs PowerShell / hung GUI shell</h3><div class="error"><b>Observed:</b> Rename-Computer is not recognized as an internal or external command</div><p><b>Resolution / next action:</b> Use Server Manager Local Server → Computer Name → Change → restart, or powershell.exe -NoProfile -Command from CMD.</p></article><article class="incident"><div class="overline">INCIDENT 06 · Step 12</div><h3>DNS delegation warning</h3><div class="error"><b>Observed:</b> Authoritative parent zone could not be found</div><p><b>Resolution / next action:</b> For isolated new .test forest, leave delegation unchecked and continue only after prerequisite checks.</p></article><article class="incident"><div class="overline">INCIDENT 07 · Step 14</div><h3>DCDiag DFSREvent and SystemLog</h3><div class="error"><b>Observed:</b> Warnings/errors within 24h of SYSVOL share; DCOM StartMenuExperienceHost (0x00002711)</div><p><b>Resolution / next action:</b> Inspect shares, services, event log and targeted diagnostics. Do not treat as proof AD failed or ignore unresolved DFSR. User reported Step 14 completed; no clean diagnostic output was provided.</p></article><article class="incident"><div class="overline">INCIDENT 08 · Step 15</div><h3>DNS Properties missing</h3><div class="error"><b>Observed:</b> Right-click menu did not show Properties</div><p><b>Resolution / next action:</b> Expand DNS tree and right-click server DC01 itself, not DNS root or Forward Lookup Zones.</p></article><article class="incident"><div class="overline">INCIDENT 09 · Step 17 / 22</div><h3>Secret format</h3><div class="error"><b>Observed:</b> Join secret lacks username or password</div><p><b>Resolution / next action:</b> Edit existing secret with exact username and password keys; save AWSCURRENT. Subsequent error reached Add-Computer, proving this blocker was passed.</p></article><article class="incident"><div class="overline">INCIDENT 10 · Step 16 / 22</div><h3>Password change required</h3><div class="error"><b>Observed:</b> Add-Computer: The user&#x27;s password must be changed before signing in</div><p><b>Resolution / next action:</b> DC01 ADUC user Properties → Account: uncheck mandatory change; reset if necessary and sync Secrets Manager password. Apply association now. No later success execution was supplied in this chat.</p></article><article class="incident"><div class="overline">INCIDENT 11 · Step 22</div><h3>Association failed, node online</h3><div class="error"><b>Observed:</b> APP01 Running/Online, WORKGROUP, Association Failed</div><p><b>Resolution / next action:</b> State Manager → latest execution → correct root cause → Apply association now. Wait for reboot and new execution. Do not redeploy servers.</p></article><article class="incident"><div class="overline">INCIDENT 12 · Step 23</div><h3>Fleet Manager login denied</h3><div class="error"><b>Observed:</b> Unable to establish Remote Desktop connection while using svc-domainjoin UPN</div><p><b>Resolution / next action:</b> Use APP01 .\Administrator with APP01 password or matching key pair. Do not grant RDP privilege to service account. Verify domain after login.</p></article></div><div class="case"><h3>Deep dive: domain controller health</h3><p>DC01 is the only DC, so no inter-DC replication partner is expected. SYSVOL/NETLOGON must still initialize and share correctly. DFSREvent reports recent logs; SystemLog also checks recent errors. A DCOM Start menu warning may explain desktop issues but does not by itself prove an AD failure.</p><pre class="cmd"><code>net share
+sc query NTDS
+sc query DNS
+sc query DFSR
+sc query Netlogon
+dcdiag /test:Advertising
+dcdiag /test:SysVolCheck
+dcdiag /test:NetLogons
+dcdiag /test:DNS
+wevtutil qe &quot;DFS Replication&quot; /c:10 /rd:true /f:text</code></pre><p>Expected: shares SYSVOL and NETLOGON; service state RUNNING; targeted checks pass. DFSR 4602 indicates primary initialization; 4604 successful SYSVOL initialization; 4614 waiting, 2213 paused, 4012 freshness protection require investigation if unresolved. Do not clear logs just to make tests pass. If shares are missing, stop before joining APP01.</p></div><div class="case"><h3>Deep dive: retry the automation without rebuilding</h3><figure class="guide"><div class="guide-title">🖥 Retry workflow</div><ol><li>Secret format wrong → correct keys and actual value (never print secret).</li><li>Password change required → DC01 ADUC → reset password if needed and clear mandatory change; update existing secret if changed.</li><li>Confirm APP01 Online and association target APP01. State Manager → select ABC-Configure-APP01 → Apply association now.</li><li>Check new execution result, restart and trust verification; use GUI membership, ADUC and IIS checks.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure><p>If script output is unavailable, state manager success and independent GUI checkpoints are useful; for longer output configure authorized S3 output logging or inspect SSM Agent logs securely. Do not expose passwords. If Add-Computer has already succeeded, inspect membership and trust before retrying; do not blindly delete computer objects.</p></div><div class="case"><h3>Credential roles — do not mix them up</h3><table><thead><tr><th>Credential</th><th>Where used</th></tr></thead><tbody><tr><td>CORP\Administrator</td><td>DC01 domain administration after promotion</td></tr><tr><td>.\Administrator</td><td>APP01 local Windows login, with its own original password</td></tr><tr><td>svc-domainjoin@corp.example.test</td><td>Secrets Manager → APP01 domain join only</td></tr><tr><td>DSRM password</td><td>Directory recovery, not standard login</td></tr><tr><td>EC2 RSA PEM</td><td>Decrypt initial Windows password or supported key-pair connection</td></tr><tr><td>AWS IAM profile</td><td>Terraform/AWS console permission, not AD identity</td></tr></tbody></table></div><h1 id="recommended-enterprise-security-practices">12. Recommended
+enterprise security practices</h1>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Training lab</th>
+<th>Production environment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One domain controller</td>
+<td>Multiple DCs across availability zones</td>
+</tr>
+<tr class="even">
+<td>Public subnet with no public inbound access</td>
+<td>Private subnets, controlled outbound connectivity</td>
+</tr>
+<tr class="odd">
+<td>Internal all-traffic SG</td>
+<td>Explicit AD and application port rules</td>
+</tr>
+<tr class="even">
+<td>Temporary domain-join account</td>
+<td>Carefully delegated account</td>
+</tr>
+<tr class="odd">
+<td>Temporary Secrets Manager secret</td>
+<td>Centrally managed credential rotation</td>
+</tr>
+<tr class="even">
+<td>Local Terraform state</td>
+<td>Encrypted remote state, locking, access control</td>
+</tr>
+<tr class="odd">
+<td>Sample IIS website</td>
+<td>Approved artifact and deployment pipeline</td>
+</tr>
+<tr class="even">
+<td>Manual AD forest bootstrap</td>
+<td>Existing enterprise directory or automated provisioning</td>
+</tr>
+</tbody>
+</table>
+<p>Never embed domain Administrator credentials in .tf, .tfvars, EC2
+user data or GitHub repositories. Keep private keys and state files
+secure.</p>
+<h1 id="clean-up-aws-resources">13. Clean up AWS resources</h1>
+<h2 id="step-27-disable-temporary-join-account">Step 27 – Disable
+temporary join account</h2><section class="brief"><div class="overline">BEFORE THE DEMO · Laptop Terraform / DC01 ADUC</div><p><b>What:</b> Revoke temporary automation authorization.</p><p><b>Why and how:</b> Remove secret access and disable join user; machine trust is separate from the join user.</p><p><b>Success checkpoint:</b> Association and secret-read policy removed; user disabled.</p><label><input class="step-task" type="checkbox" data-step="27"> Step 27 completed</label></section><figure class="guide"><div class="guide-title">🖥 Remove temporary access and disable AD user (GUI)</div><ol><li>First set join_secret_arn = "" in terraform.tfvars, review plan and apply to remove the association/document/secret-read grant.</li><li>DC01 → Server Manager → Tools → Active Directory Users and Computers → Users.</li><li>Right-click svc-domainjoin → Disable Account. Existing machine trust is not revoked.</li></ol><figcaption>Illustrative navigation guide — screen labels can vary.</figcaption></figure><p>If destroying the environment immediately, preserve enough authorization to execute the approved Terraform cleanup; do not delete resources manually out of order.</p>
+<p>Optional PowerShell alternative to disabling the user through ADUC (do not repeat the same change):</p>
+<pre class="powershell"><code>Disable-ADAccount -Identity &quot;svc-domainjoin&quot;</code></pre>
+<p>If retaining the environment temporarily, set in
+terraform.tfvars:</p>
+<pre class="hcl"><code>join_secret_arn = &quot;&quot;</code></pre>
+<pre class="powershell"><code>terraform plan</code></pre>
+<pre class="powershell"><code>terraform apply</code></pre>
+<p>This removes temporary SSM association, document and secret-access
+policy without undoing domain membership or IIS installation. Review the
+plan.</p>
+<h2 id="step-28-delete-secret">Step 28 – Delete secret</h2><section class="brief"><div class="overline">BEFORE THE DEMO · AWS Secrets Manager</div><p><b>What:</b> Schedule deletion of the temporary secret.</p><p><b>Why and how:</b> No more joins require it; recovery window protects against accidental deletion.</p><p><b>Success checkpoint:</b> Scheduled deletion; not immediately destroyed.</p><label><input class="step-task" type="checkbox" data-step="28"> Step 28 completed</label></section><p>Choose a recovery window (minimum 7 days). Confirm the secret name and account; do not force immediate deletion.</p>
+<p>Secrets Manager → abc/domain-join → Actions → Delete secret. Schedule
+deletion with the console recovery-window option.</p>
+<h2 id="step-29-destroy-infrastructure">Step 29 – Destroy
+infrastructure</h2><section class="brief"><div class="overline">BEFORE THE DEMO · Laptop terminal</div><p><b>What:</b> Destroy only lab infrastructure.</p><p><b>Why and how:</b> Preview deletion and remove resources to avoid ongoing charges.</p><p><b>Success checkpoint:</b> Terraform destroy succeeds after explicit review.</p><label><input class="step-task" type="checkbox" data-step="29"> Step 29 completed</label></section><div class="notice">Destructive action: complete evidence collection first. Confirm the AWS profile and project state; destroy only this lab. AWS key pair and secret were created outside Terraform and need independent review.</div>
+<p>From the laptop in the Terraform project folder:</p>
+<pre class="powershell"><code>terraform plan -destroy</code></pre>
+<pre class="powershell"><code>terraform destroy</code></pre>
+<p>Review and confirm yes. This deletes Terraform-managed EC2, network,
+security group, IAM and SSM resources. The manually created RSA key pair
+is outside Terraform, so delete it separately if no longer needed.</p>
+<h2 id="step-30-verify-cleanup">Step 30 – Verify cleanup</h2><section class="brief"><div class="overline">BEFORE THE DEMO · AWS console / laptop</div><p><b>What:</b> Verify cleanup, including manual assets.</p><p><b>Why and how:</b> Empty state is not proof every outside-created asset is gone; billing can lag.</p><p><b>Success checkpoint:</b> No unwanted lab resources or ongoing charges from them.</p><label><input class="step-task" type="checkbox" data-step="30"> Step 30 completed</label></section>
+<pre class="powershell"><code>terraform state list</code></pre>
+<p>Check EC2 instances, EBS volumes, VPC, IAM roles, Systems Manager
+associations and Secrets Manager. Check current month-to-date billing
+separately; billing data can lag.</p>
+<h1 id="trainer-demonstration-schedule">14. Trainer demonstration
+schedule</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Duration</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>10 min</td>
+<td>Explain AD, DNS and Windows roles</td>
+</tr>
+<tr class="even">
+<td>10 min</td>
+<td>Terraform infrastructure provisioning</td>
+</tr>
+<tr class="odd">
+<td>15–25 min</td>
+<td>Install AD DS and configure DC</td>
+</tr>
+<tr class="even">
+<td>10 min</td>
+<td>Prepare account and Secrets Manager</td>
+</tr>
+<tr class="odd">
+<td>10–15 min</td>
+<td>Automated domain join and IIS</td>
+</tr>
+<tr class="even">
+<td>5 min</td>
+<td>Verify membership and application</td>
+</tr>
+<tr class="odd">
+<td>5 min</td>
+<td>Security, troubleshooting and cleanup</td>
+</tr>
+<tr class="even">
+<td>65–80 min</td>
+<td>Approximate total</td>
+</tr>
+</tbody>
+</table>
+<h1 id="practical-lab-completion-checklist">15. Practical lab completion
+checklist</h1>
+<div class="labcheck">
+<div class="checkhead">
+<strong id="progressText">0/13
+completed</strong><button type="button" id="reset">Reset</button>
+</div>
+<progress id="bar" value="0" max="13">
+</progress>
+<label><input type="checkbox" class="task" data-n="0"> Verify AWS CLI
+and
+Terraform</label><label><input type="checkbox" class="task" data-n="1">
+Create RSA key
+pair</label><label><input type="checkbox" class="task" data-n="2">
+Provision two Windows EC2
+instances</label><label><input type="checkbox" class="task" data-n="3">
+Install AD DS and create a
+domain</label><label><input type="checkbox" class="task" data-n="4">
+Configure Active Directory
+DNS</label><label><input type="checkbox" class="task" data-n="5"> Create
+temporary domain-join
+account</label><label><input type="checkbox" class="task" data-n="6">
+Store credentials in Secrets
+Manager</label><label><input type="checkbox" class="task" data-n="7">
+Create Terraform SSM
+automation</label><label><input type="checkbox" class="task" data-n="8">
+Successfully join APP01 to the
+domain</label><label><input type="checkbox" class="task" data-n="9">
+Verify the domain trust
+relationship</label><label><input type="checkbox" class="task" data-n="10">
+Install IIS Server
+role</label><label><input type="checkbox" class="task" data-n="11">
+Access employee portal with HTTP
+200</label><label><input type="checkbox" class="task" data-n="12">
+Remove credentials and clean up AWS resources</label>
+</div>
+<h1 id="final-understanding">Final understanding</h1>
+<figure class="diagram">
+<div class="figtitle">
+Provision → identity → configuration → application
+</div>
+<div class="flow">
+<div class="flowstep">
+<b>1</b>
+<div>
+<strong>Terraform</strong><small>Provision infrastructure</small>
+</div>
+</div>
+<div class="down">
+↓
+</div>
+<div class="flowstep">
+<b>2</b>
+<div>
+<strong>Active Directory</strong><small>Establish domain</small>
+</div>
+</div>
+<div class="down">
+↓
+</div>
+<div class="flowstep">
+<b>3</b>
+<div>
+<strong>Systems Manager</strong><small>Execute automation</small>
+</div>
+</div>
+<div class="down">
+↓
+</div>
+<div class="flowstep">
+<b>4</b>
+<div>
+<strong>PowerShell</strong><small>Join domain and install roles</small>
+</div>
+</div>
+<div class="down">
+↓
+</div>
+<div class="flowstep">
+<b>5</b>
+<div>
+<strong>Application-ready EC2</strong><small>Domain-joined IIS
+server</small>
+</div>
+</div>
+</div>
+</figure>
+<p>Automated post-provisioning configuration combines infrastructure as
+code, centralized identity management, secure credential retrieval and
+guest operating system automation.</p>
+<p><strong>Lab assumptions and verification:</strong> Windows Server
+2022, Mumbai region, self-managed single AD controller and IIS were
+selected for this example. The initial AD controller setup is manual to
+teach fundamentals. Code is prepared against documented AWS/Microsoft
+behavior and has not been run against a live AWS account. Visual aids include the original embedded diagrams and illustrative console screens, plus new GUI navigation panels. They are not live screenshots of your AWS account.
+The exported code includes minor robustness improvements (PowerShell 5.1
+argument quoting, normalized script line endings, credential
+construction and a brief secret-retrieval retry).</p>
+<h2 id="official-references">Official references</h2>
+<ul>
+<li><a
+href="https://docs.aws.amazon.com/systems-manager/latest/userguide/fleet-manager-remote-desktop-connections.html">AWS
+Fleet Manager Remote Desktop</a></li>
+<li><a
+href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/finding-an-ami-parameter-store.html">AWS
+public Windows AMI parameters</a></li>
+<li><a
+href="https://docs.aws.amazon.com/systems-manager/latest/userguide/state-manager-about.html">AWS
+Systems Manager state manager</a></li>
+<li><a
+href="https://docs.aws.amazon.com/systems-manager/latest/userguide/send-commands-reboot.html">AWS
+Systems Manager reboot handling</a></li>
+<li><a
+href="https://docs.aws.amazon.com/systems-manager/latest/userguide/troubleshooting-ssm-agent.html">AWS
+SSM Agent troubleshooting</a></li>
+<li><a
+href="https://docs.aws.amazon.com/ec2/latest/windows-ami-reference/windows-amis.html">AWS
+Windows AMI reference</a></li>
+<li><a
+href="https://docs.aws.amazon.com/powershell/v5/reference/items/Get-SECSecretValue.html">AWS
+Get-SECSecretValue</a></li>
+<li><a
+href="https://learn.microsoft.com/en-us/powershell/module/servermanager/install-windowsfeature">Microsoft
+Install-WindowsFeature</a></li>
+<li><a
+href="https://learn.microsoft.com/en-us/powershell/module/addsdeployment/install-addsforest">Microsoft
+Install-ADDSForest</a></li>
+<li><a
+href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/add-computer">Microsoft
+Add-Computer</a></li>
+<li><a
+href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel">Microsoft
+Test-ComputerSecureChannel</a></li>
+<li><a
+href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/domain-join-authentication-errors">Microsoft
+domain join authentication troubleshooting</a></li>
+<li><a
+href="https://learn.microsoft.com/en-us/windows-server/networking/dns/quickstart-install-configure-dns-server">Microsoft
+DNS forwarders</a></li>
+<li><a
+href="https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ssm_association">Terraform
+SSM association</a></li>
+</ul>
+<ul><li><a href="https://learn.microsoft.com/windows-server/administration/windows-commands/dcdiag">DCDiag tests and behavior</a></li><li><a href="https://learn.microsoft.com/windows-server/identity/ad-ds/manage-user-accounts-in-windows-server">ADUC account and reset password settings</a></li><li><a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_update-secret-value.html">Update Secrets Manager value</a></li><li><a href="https://docs.aws.amazon.com/vpc/latest/userguide/AmazonDNS-concepts.html">Amazon DNS resolver</a></li></ul><div class="footer">ABC Technologies · Domain joining and role installation · Training guide</div><script>
+document.querySelectorAll('pre').forEach(p=>{const wrap=document.createElement('div');wrap.className='codewrap';p.before(wrap);const head=document.createElement('div');head.className='codehead';const label=document.createElement('span');label.textContent=(p.className||p.querySelector('code')?.className||'command').toUpperCase();const b=document.createElement('button');b.textContent='Copy';b.type='button';b.onclick=async()=>{const v=p.textContent;try{await navigator.clipboard.writeText(v)}catch(e){const t=document.createElement('textarea');t.value=v;document.body.append(t);t.select();document.execCommand('copy');t.remove()}b.textContent='Copied!';setTimeout(()=>b.textContent='Copy',1400)};head.append(label,b);wrap.append(head,p)});
+const boxes=[...document.querySelectorAll('.task')],key='abc-ad-domain-lab-v1';
+try{const saved=JSON.parse(localStorage.getItem(key)||'[]');boxes.forEach((b,i)=>b.checked=!!saved[i])}catch(e){}
+function update(){const count=boxes.filter(b=>b.checked).length;document.getElementById('bar').value=count;document.getElementById('progressText').textContent=count+'/'+boxes.length+' completed ('+Math.round(count/boxes.length*100)+'%)';try{localStorage.setItem(key,JSON.stringify(boxes.map(b=>b.checked)))}catch(e){}}
+boxes.forEach(b=>b.addEventListener('change',update));document.getElementById('reset').onclick=()=>{boxes.forEach(b=>b.checked=false);update()};update();
+</script><script>const numbered=[...document.querySelectorAll('.step-task')];const sk='abc-domain-lab-instructor-v2';let marks={};try{marks=JSON.parse(localStorage.getItem(sk)||'{}')}catch(e){};function updateSteps(){let n=numbered.filter(t=>t.checked).length;document.getElementById('stepCounter').textContent=n+'/30 ('+Math.round(n/30*100)+'%)';document.getElementById('stepBar').value=n;try{localStorage.setItem(sk,JSON.stringify(marks))}catch(e){}}numbered.forEach(t=>{t.checked=!!marks[t.dataset.step];t.onchange=()=>{marks[t.dataset.step]=t.checked;updateSteps()}});document.getElementById('resetSteps').onclick=()=>{if(confirm('Reset all 30 step marks?')){marks={};numbered.forEach(t=>t.checked=false);updateSteps()}};updateSteps();</script></body>
+</html>
