@@ -102,10 +102,10 @@ jobs:
           EC2_HOST: ${{ secrets.EC2_HOST }}
         run: |
           ssh -i ~/.ssh/greengrid.pem -o StrictHostKeyChecking=yes "${{ secrets.EC2_USER }}@${EC2_HOST}" 'set -e
-          sudo mkdir -p /opt/greengrid/deploy
-          tar -xzf ~/greengrid.tar.gz -C /opt/greengrid/deploy --strip-components=0
+          sudo mkdir -p /opt/greengrid/app
+          tar -xzf ~/greengrid.tar.gz -C /opt/greengrid/app --strip-components=0
           rm -f ~/greengrid.tar.gz
-          cd /opt/greengrid/deploy
+          cd /opt/greengrid/app
           sudo docker compose up -d --build
           sudo docker compose ps
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
