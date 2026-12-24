@@ -5,9 +5,11 @@ import time
 import uuid
 from pathlib import Path
 from flask import Flask, jsonify, render_template, request, g
+from prometheus_flask_exporter import PrometheusMetrics
 
 app = Flask(__name__)
 app.logger.setLevel(logging.INFO)
+metrics = PrometheusMetrics(app, group_by='endpoint')
 DATA_FILE = Path(__file__).resolve().parent / 'data' / 'solar_data.json'
 VERSION = os.getenv('APP_VERSION', 'v1.0.0')
 

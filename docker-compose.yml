@@ -1,3 +1,7 @@
+networks:
+  greengrid-network:
+    name: greengrid-network
+
 services:
   greengrid:
     build:
@@ -16,3 +20,5 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+    networks:
+      - greengrid-network

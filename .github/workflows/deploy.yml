@@ -93,9 +93,24 @@ jobs:
       - name: Copy deployment files
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
+          GRAFANA_ADMIN_PASSWORD: ${{ secrets.GRAFANA_ADMIN_PASSWORD }}
+          ALERTMANAGER_WEBHOOK_URL: ${{ secrets.ALERTMANAGER_WEBHOOK_URL }}
         run: |
-          tar -czf greengrid.tar.gz app.py requirements.txt Dockerfile docker-compose.yml data templates static
-          scp -i ~/.ssh/greengrid.pem -o StrictHostKeyChecking=yes greengrid.tar.gz "${{ secrets.EC2_USER }}@${EC2_HOST}:~/"
+          set -e
+          if [ -z "$GRAFANA_ADMIN_PASSWORD" ]; then
+            echo "Missing GitHub secret: GRAFANA_ADMIN_PASSWORD"
+            exit 1
+          fi
+
+          tar -czf greengrid.tar.gz app.py requirements.txt Dockerfile docker-compose.yml docker-compose.monitoring.yml data templates static monitoring
+          printf 'GRAFANA_ADMIN_PASSWORD=%s\n' "$GRAFANA_ADMIN_PASSWORD" > greengrid-monitoring.env
+          printf 'GRAFANA_ADMIN_USER=%s\n' "${GRAFANA_ADMIN_USER:-admin}" >> greengrid-monitoring.env
+          if [ -n "$ALERTMANAGER_WEBHOOK_URL" ]; then
+            printf 'ALERTMANAGER_WEBHOOK_URL=%s\n' "$ALERTMANAGER_WEBHOOK_URL" >> greengrid-monitoring.env
+          fi
+          chmod 600 greengrid-monitoring.env
+
+          scp -i ~/.ssh/greengrid.pem -o StrictHostKeyChecking=yes greengrid.tar.gz greengrid-monitoring.env "${{ secrets.EC2_USER }}@${EC2_HOST}:~/"
 
       - name: Deploy through SSH
         env:
@@ -106,8 +121,17 @@ jobs:
           tar -xzf ~/greengrid.tar.gz -C /opt/greengrid/app --strip-components=0
           rm -f ~/greengrid.tar.gz
           cd /opt/greengrid/app
-          sudo docker compose up -d --build
-          sudo docker compose ps
+          sudo mkdir -p /etc/greengrid/monitoring
+          sudo install -o root -g root -m 600 /home/ubuntu/greengrid-monitoring.env /etc/greengrid/monitoring/greengrid-monitoring.env
+          rm -f /home/ubuntu/greengrid-monitoring.env
+
+          sudo docker compose -f docker-compose.yml config >/dev/null
+          sudo docker compose -f docker-compose.yml up -d --build
+          sudo docker compose -f docker-compose.yml ps
+
+          sudo docker compose -f docker-compose.monitoring.yml --env-file /etc/greengrid/monitoring/greengrid-monitoring.env config >/dev/null
+          sudo docker compose -f docker-compose.monitoring.yml --env-file /etc/greengrid/monitoring/greengrid-monitoring.env up -d
+          sudo docker compose -f docker-compose.monitoring.yml --env-file /etc/greengrid/monitoring/greengrid-monitoring.env ps
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
             if curl --fail --silent --show-error http://127.0.0.1/health >/dev/null; then
               exit 0

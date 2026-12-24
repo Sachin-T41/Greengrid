@@ -1,0 +1,30 @@
+groups:
+  - name: greengrid-sre
+    interval: 30s
+    rules:
+      - alert: GreenGridApplicationDown
+        expr: probe_success{job="greengrid-health"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "GreenGrid health probe is failing"
+          description: "The /health endpoint has failed for at least 2 minutes."
+
+      - alert: GreenGridHighCPU
+        expr: 100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m]))) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "GreenGrid EC2 CPU exceeds 80%"
+          description: "CPU utilization has remained above 80% for 5 minutes."
+
+      - alert: GreenGridHighErrorRate
+        expr: (sum(rate(flask_http_request_total{status=~"5.."}[5m])) / sum(rate(flask_http_request_total[5m]))) > 0.05 and sum(rate(flask_http_request_total[5m])) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "GreenGrid HTTP 5xx error rate exceeds 5%"
+          description: "5xx responses exceed 5% of HTTP traffic with sufficient request volume."
