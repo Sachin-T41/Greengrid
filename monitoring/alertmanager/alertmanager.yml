@@ -13,5 +13,5 @@ route:
 receivers:
   - name: greengrid-webhook
     webhook_configs:
-      - url: '${ALERTMANAGER_WEBHOOK_URL}'
+      - url: 'http://127.0.0.1:9/greengrid-alerts'
         send_resolved: true

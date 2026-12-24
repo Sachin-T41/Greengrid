@@ -102,6 +102,10 @@ jobs:
             exit 1
           fi
 
+          if [ -n "$ALERTMANAGER_WEBHOOK_URL" ]; then
+            python3 -c "import os,pathlib; p=pathlib.Path('monitoring/alertmanager/alertmanager.yml'); p.write_text(p.read_text().replace('http://127.0.0.1:9/greengrid-alerts',os.environ['ALERTMANAGER_WEBHOOK_URL']))"
+          fi
+
           tar -czf greengrid.tar.gz app.py requirements.txt Dockerfile docker-compose.yml docker-compose.monitoring.yml data templates static monitoring
           printf 'GRAFANA_ADMIN_PASSWORD=%s\n' "$GRAFANA_ADMIN_PASSWORD" > greengrid-monitoring.env
           printf 'GRAFANA_ADMIN_USER=%s\n' "${GRAFANA_ADMIN_USER:-admin}" >> greengrid-monitoring.env
