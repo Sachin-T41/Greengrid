@@ -130,6 +130,7 @@ jobs:
           sudo docker compose -f docker-compose.yml ps
 
           sudo docker compose -f docker-compose.monitoring.yml --env-file /etc/greengrid/monitoring/greengrid-monitoring.env config >/dev/null
+          sudo docker compose -f docker-compose.monitoring.yml --env-file /etc/greengrid/monitoring/greengrid-monitoring.env pull
           sudo docker compose -f docker-compose.monitoring.yml --env-file /etc/greengrid/monitoring/greengrid-monitoring.env up -d
           sudo docker compose -f docker-compose.monitoring.yml --env-file /etc/greengrid/monitoring/greengrid-monitoring.env ps
           for attempt in 1 2 3 4 5 6 7 8 9 10; do

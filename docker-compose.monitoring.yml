@@ -69,7 +69,7 @@ services:
           memory: 128M
 
   alertmanager:
-    image: prom/alertmanager:v0.27.5
+    image: prom/alertmanager:v0.27.0
     container_name: greengrid-alertmanager
     restart: unless-stopped
     command:
